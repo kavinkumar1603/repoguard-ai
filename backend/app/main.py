@@ -1,8 +1,13 @@
 import os
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+from app.database import init_db
+from app.routers import repositories_router
 
 load_dotenv()
 
@@ -15,9 +20,17 @@ def get_cors_origins() -> list[str]:
     return [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
 
 
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    """Initialize application resources on startup."""
+    init_db()
+    yield
+
+
 app = FastAPI(
     title=os.getenv("APP_NAME", "RepoGuard AI Backend"),
     version="0.1.0",
+    lifespan=lifespan,
 )
 
 app.add_middleware(
@@ -27,6 +40,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(repositories_router)
 
 
 @app.get("/health", tags=["Health"])

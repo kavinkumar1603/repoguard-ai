@@ -33,6 +33,10 @@ frontend/dist-ssr/
 *.sqlite
 *.sqlite3
 
+# Controlled workspace for cloned repositories
+workspace/
+backend/workspace/
+
 # Logs
 *.log
 
