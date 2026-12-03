@@ -6,11 +6,13 @@ import {
   fetchRepositories,
 } from './api/repositories'
 import { ConnectRepositoryForm } from './components/ConnectRepositoryForm'
+import { RepositoryAnalysisPage } from './components/RepositoryAnalysisPage'
 import { RepositoryList } from './components/RepositoryList'
 import type { Repository } from './types/repository'
 
 function App() {
   const [repositories, setRepositories] = useState<Repository[]>([])
+  const [selectedRepo, setSelectedRepo] = useState<Repository | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [deletingId, setDeletingId] = useState<number | null>(null)
@@ -129,35 +131,46 @@ function App() {
       </header>
 
       <main className="mx-auto max-w-4xl px-6 py-8 space-y-6">
-        <ConnectRepositoryForm
-          onConnect={handleConnect}
-          isSubmitting={isSubmitting}
-          serverError={serverError}
-          onClearError={() => setServerError(null)}
-        />
-
-        {loadError && (
-          <div
-            role="alert"
-            className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
-          >
-            {loadError}
-          </div>
-        )}
-
-        <section className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
-              Connected Repositories ({repositories.length})
-            </h2>
-          </div>
-          <RepositoryList
-            repositories={repositories}
-            isLoading={isLoading}
-            onDelete={handleDelete}
-            deletingId={deletingId}
+        {selectedRepo ? (
+          <RepositoryAnalysisPage
+            repository={selectedRepo}
+            onBack={() => setSelectedRepo(null)}
+            onAnalysisStatusChange={() => void loadRepositories()}
           />
-        </section>
+        ) : (
+          <>
+            <ConnectRepositoryForm
+              onConnect={handleConnect}
+              isSubmitting={isSubmitting}
+              serverError={serverError}
+              onClearError={() => setServerError(null)}
+            />
+
+            {loadError && (
+              <div
+                role="alert"
+                className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
+              >
+                {loadError}
+              </div>
+            )}
+
+            <section className="space-y-3">
+              <div className="flex items-center justify-between">
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
+                  Connected Repositories ({repositories.length})
+                </h2>
+              </div>
+              <RepositoryList
+                repositories={repositories}
+                isLoading={isLoading}
+                onDelete={handleDelete}
+                onSelectForAnalysis={(repo) => setSelectedRepo(repo)}
+                deletingId={deletingId}
+              />
+            </section>
+          </>
+        )}
       </main>
     </div>
   )

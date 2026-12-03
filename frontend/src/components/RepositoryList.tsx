@@ -5,6 +5,7 @@ interface RepositoryListProps {
   repositories: Repository[]
   isLoading: boolean
   onDelete: (id: number) => Promise<void>
+  onSelectForAnalysis: (repo: Repository) => void
   deletingId: number | null
 }
 
@@ -17,6 +18,7 @@ export function RepositoryList({
   repositories,
   isLoading,
   onDelete,
+  onSelectForAnalysis,
   deletingId,
 }: RepositoryListProps) {
   if (isLoading) {
@@ -63,6 +65,16 @@ export function RepositoryList({
             <div className="flex flex-wrap items-center gap-2">
               <StatusBadge label="Clone" status={repo.clone_status} />
               <StatusBadge label="Analysis" status={repo.analysis_status} />
+              <button
+                type="button"
+                onClick={() => onSelectForAnalysis(repo)}
+                disabled={repo.clone_status !== 'cloned'}
+                className="rounded-md bg-indigo-600/90 px-2.5 py-1 text-xs font-medium text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {repo.analysis_status === 'completed'
+                  ? 'View Analysis'
+                  : 'Analyze'}
+              </button>
               <button
                 type="button"
                 onClick={() => onDelete(repo.id)}
