@@ -84,3 +84,39 @@ CREATE TABLE IF NOT EXISTS reference_implementations (
 
 CREATE INDEX IF NOT EXISTS ix_reference_implementations_task_id ON reference_implementations (task_id);
 CREATE INDEX IF NOT EXISTS ix_reference_implementations_repository_id ON reference_implementations (repository_id);
+
+CREATE TABLE IF NOT EXISTS test_suites (
+    id SERIAL PRIMARY KEY,
+    task_id INTEGER NOT NULL REFERENCES feature_tasks(id) ON DELETE CASCADE,
+    repository_id INTEGER NOT NULL REFERENCES repositories(id) ON DELETE CASCADE,
+    starting_commit_hash VARCHAR(40) NOT NULL,
+    reference_commit_hash VARCHAR(40) NOT NULL,
+    framework VARCHAR(50) NOT NULL,
+    functional_test_file VARCHAR(500) NOT NULL,
+    functional_test_code TEXT NOT NULL,
+    functional_test_cases JSONB NOT NULL DEFAULT '[]'::jsonb,
+    regression_test_file VARCHAR(500) NOT NULL,
+    regression_test_code TEXT NOT NULL,
+    regression_test_cases JSONB NOT NULL DEFAULT '[]'::jsonb,
+    reference_functional_passed BOOLEAN NOT NULL DEFAULT FALSE,
+    reference_regression_passed BOOLEAN NOT NULL DEFAULT FALSE,
+    original_functional_failed BOOLEAN NOT NULL DEFAULT FALSE,
+    original_regression_passed BOOLEAN NOT NULL DEFAULT FALSE,
+    mutations_total INTEGER NOT NULL DEFAULT 0,
+    mutations_killed INTEGER NOT NULL DEFAULT 0,
+    mutation_score DOUBLE PRECISION NOT NULL DEFAULT 0.0,
+    mutation_results JSONB NOT NULL DEFAULT '[]'::jsonb,
+    execution_logs JSONB,
+    validation_passed BOOLEAN NOT NULL DEFAULT FALSE,
+    status VARCHAR(32) NOT NULL DEFAULT 'pending_review',
+    error_message TEXT,
+    model_name VARCHAR(100),
+    prompt_tokens INTEGER,
+    completion_tokens INTEGER,
+    total_tokens INTEGER,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS ix_test_suites_task_id ON test_suites (task_id);
+CREATE INDEX IF NOT EXISTS ix_test_suites_repository_id ON test_suites (repository_id);

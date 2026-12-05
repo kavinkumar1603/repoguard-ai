@@ -14,6 +14,12 @@ from app.schemas.task import (
     TaskGenerationResponse,
     TaskReviewRequest,
 )
+from app.schemas.test_suite import (
+    GeneratedTestCaseSpec,
+    GeneratedTestSuiteOutput,
+    TestSuiteResponse,
+    TestSuiteReviewRequest,
+)
 
 __all__ = [
     "AIUsageSummary",
@@ -21,6 +27,8 @@ __all__ = [
     "GeneratedPatchOutput",
     "GeneratedTaskBatch",
     "GeneratedTaskCandidate",
+    "GeneratedTestCaseSpec",
+    "GeneratedTestSuiteOutput",
     "ReferenceImplementationResponse",
     "ReferenceImplementationReviewRequest",
     "RepositoryAnalysisResponse",
@@ -29,4 +37,6 @@ __all__ = [
     "TaskGenerateRequest",
     "TaskGenerationResponse",
     "TaskReviewRequest",
+    "TestSuiteResponse",
+    "TestSuiteReviewRequest",
 ]

@@ -17,6 +17,7 @@ import { StatusBadge } from './StatusBadge'
 interface TaskReviewPageProps {
   repository: Repository
   onBack: () => void
+  onSelectForTests: (task: FeatureTask) => void
 }
 
 const COMPLEXITY_STYLES: Record<string, string> = {
@@ -25,7 +26,11 @@ const COMPLEXITY_STYLES: Record<string, string> = {
   high: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
 }
 
-export function TaskReviewPage({ repository, onBack }: TaskReviewPageProps) {
+export function TaskReviewPage({
+  repository,
+  onBack,
+  onSelectForTests,
+}: TaskReviewPageProps) {
   const [tasks, setTasks] = useState<FeatureTask[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [isGenerating, setIsGenerating] = useState(false)
@@ -361,7 +366,18 @@ export function TaskReviewPage({ repository, onBack }: TaskReviewPageProps) {
               </div>
 
               {task.status === 'approved' && (
-                <ReferenceImplementationPanel taskDbId={task.id} />
+                <>
+                  <div className="pt-2 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => onSelectForTests(task)}
+                      className="rounded-md border border-indigo-500/40 bg-indigo-500/10 px-3 py-1.5 text-xs font-semibold text-indigo-300 transition hover:bg-indigo-500/20"
+                    >
+                      Open Automated Test Suite &rarr;
+                    </button>
+                  </div>
+                  <ReferenceImplementationPanel taskDbId={task.id} />
+                </>
               )}
             </article>
           ))}

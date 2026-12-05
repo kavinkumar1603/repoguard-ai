@@ -12,6 +12,7 @@ from app.routers import (
     reference_implementations_router,
     repositories_router,
     tasks_router,
+    test_suites_router,
 )
 
 load_dotenv()
@@ -50,6 +51,7 @@ app.include_router(repositories_router)
 app.include_router(analysis_router)
 app.include_router(tasks_router)
 app.include_router(reference_implementations_router)
+app.include_router(test_suites_router)
 
 
 @app.get("/health", tags=["Health"])

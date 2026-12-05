@@ -9,12 +9,15 @@ import { ConnectRepositoryForm } from './components/ConnectRepositoryForm'
 import { RepositoryAnalysisPage } from './components/RepositoryAnalysisPage'
 import { RepositoryList } from './components/RepositoryList'
 import { TaskReviewPage } from './components/TaskReviewPage'
+import { TestSuitePage } from './components/TestSuitePage'
 import type { Repository } from './types/repository'
+import type { FeatureTask } from './types/task'
 
 type ActiveView =
   | { page: 'list' }
   | { page: 'analysis'; repo: Repository }
   | { page: 'tasks'; repo: Repository }
+  | { page: 'tests'; repo: Repository; task: FeatureTask }
 
 function App() {
   const [repositories, setRepositories] = useState<Repository[]>([])
@@ -147,6 +150,16 @@ function App() {
           <TaskReviewPage
             repository={activeView.repo}
             onBack={() => setActiveView({ page: 'list' })}
+            onSelectForTests={(task) =>
+              setActiveView({ page: 'tests', repo: activeView.repo, task })
+            }
+          />
+        ) : activeView.page === 'tests' ? (
+          <TestSuitePage
+            task={activeView.task}
+            onBack={() =>
+              setActiveView({ page: 'tasks', repo: activeView.repo })
+            }
           />
         ) : (
           <>
