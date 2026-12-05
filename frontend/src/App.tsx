@@ -8,11 +8,17 @@ import {
 import { ConnectRepositoryForm } from './components/ConnectRepositoryForm'
 import { RepositoryAnalysisPage } from './components/RepositoryAnalysisPage'
 import { RepositoryList } from './components/RepositoryList'
+import { TaskReviewPage } from './components/TaskReviewPage'
 import type { Repository } from './types/repository'
+
+type ActiveView =
+  | { page: 'list' }
+  | { page: 'analysis'; repo: Repository }
+  | { page: 'tasks'; repo: Repository }
 
 function App() {
   const [repositories, setRepositories] = useState<Repository[]>([])
-  const [selectedRepo, setSelectedRepo] = useState<Repository | null>(null)
+  const [activeView, setActiveView] = useState<ActiveView>({ page: 'list' })
   const [isLoading, setIsLoading] = useState(true)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [deletingId, setDeletingId] = useState<number | null>(null)
@@ -131,11 +137,16 @@ function App() {
       </header>
 
       <main className="mx-auto max-w-4xl px-6 py-8 space-y-6">
-        {selectedRepo ? (
+        {activeView.page === 'analysis' ? (
           <RepositoryAnalysisPage
-            repository={selectedRepo}
-            onBack={() => setSelectedRepo(null)}
+            repository={activeView.repo}
+            onBack={() => setActiveView({ page: 'list' })}
             onAnalysisStatusChange={() => void loadRepositories()}
+          />
+        ) : activeView.page === 'tasks' ? (
+          <TaskReviewPage
+            repository={activeView.repo}
+            onBack={() => setActiveView({ page: 'list' })}
           />
         ) : (
           <>
@@ -165,7 +176,12 @@ function App() {
                 repositories={repositories}
                 isLoading={isLoading}
                 onDelete={handleDelete}
-                onSelectForAnalysis={(repo) => setSelectedRepo(repo)}
+                onSelectForAnalysis={(repo) =>
+                  setActiveView({ page: 'analysis', repo })
+                }
+                onSelectForTasks={(repo) =>
+                  setActiveView({ page: 'tasks', repo })
+                }
                 deletingId={deletingId}
               />
             </section>

@@ -6,6 +6,7 @@ interface RepositoryListProps {
   isLoading: boolean
   onDelete: (id: number) => Promise<void>
   onSelectForAnalysis: (repo: Repository) => void
+  onSelectForTasks: (repo: Repository) => void
   deletingId: number | null
 }
 
@@ -19,6 +20,7 @@ export function RepositoryList({
   isLoading,
   onDelete,
   onSelectForAnalysis,
+  onSelectForTasks,
   deletingId,
 }: RepositoryListProps) {
   if (isLoading) {
@@ -74,6 +76,14 @@ export function RepositoryList({
                 {repo.analysis_status === 'completed'
                   ? 'View Analysis'
                   : 'Analyze'}
+              </button>
+              <button
+                type="button"
+                onClick={() => onSelectForTasks(repo)}
+                disabled={repo.analysis_status !== 'completed'}
+                className="rounded-md bg-emerald-600/90 px-2.5 py-1 text-xs font-medium text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Tasks
               </button>
               <button
                 type="button"
