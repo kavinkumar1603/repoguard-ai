@@ -10,6 +10,7 @@ import type {
   AgentProviderInfo,
 } from '../types/agentEvaluation'
 import type { FeatureTask } from '../types/task'
+import { ExecutionReportPanel } from './ExecutionReportPanel'
 import { StatusBadge } from './StatusBadge'
 
 interface AgentBenchmarkPageProps {
@@ -287,6 +288,11 @@ export function AgentBenchmarkPage({ task, onBack }: AgentBenchmarkPageProps) {
                   </pre>
                 </details>
               )}
+
+              <ExecutionReportPanel
+                agentRunId={run.id}
+                disabled={run.status !== 'ready_for_evaluation'}
+              />
             </article>
           ))}
         </div>

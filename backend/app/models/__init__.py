@@ -1,5 +1,6 @@
 from app.models.agent_evaluation import AgentEvaluationRun
 from app.models.analysis import RepositoryAnalysis
+from app.models.execution_report import ExecutionReport
 from app.models.reference_implementation import ReferenceImplementation
 from app.models.repository import Repository
 from app.models.task import FeatureTask
@@ -7,6 +8,7 @@ from app.models.test_suite import TestSuite
 
 __all__ = [
     "AgentEvaluationRun",
+    "ExecutionReport",
     "FeatureTask",
     "ReferenceImplementation",
     "Repository",

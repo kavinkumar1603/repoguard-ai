@@ -7,6 +7,7 @@ const STATUS_STYLES: Record<string, string> = {
   cloned: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
   completed: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
   approved: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+  passed: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
   ready_for_evaluation: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
   cloning: 'bg-sky-500/15 text-sky-300 border-sky-500/30 animate-pulse',
   analyzing: 'bg-sky-500/15 text-sky-300 border-sky-500/30 animate-pulse',

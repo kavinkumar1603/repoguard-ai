@@ -145,3 +145,27 @@ CREATE TABLE IF NOT EXISTS agent_evaluation_runs (
 
 CREATE INDEX IF NOT EXISTS ix_agent_evaluation_runs_task_id ON agent_evaluation_runs (task_id);
 CREATE INDEX IF NOT EXISTS ix_agent_evaluation_runs_repository_id ON agent_evaluation_runs (repository_id);
+
+CREATE TABLE IF NOT EXISTS execution_reports (
+    id SERIAL PRIMARY KEY,
+    agent_run_id INTEGER NOT NULL REFERENCES agent_evaluation_runs(id) ON DELETE CASCADE,
+    task_id INTEGER NOT NULL REFERENCES feature_tasks(id) ON DELETE CASCADE,
+    test_suite_id INTEGER NOT NULL REFERENCES test_suites(id) ON DELETE CASCADE,
+    docker_image VARCHAR(200) NOT NULL,
+    status VARCHAR(32) NOT NULL DEFAULT 'pending',
+    original_tests_passed BOOLEAN NOT NULL DEFAULT FALSE,
+    functional_tests_passed BOOLEAN NOT NULL DEFAULT FALSE,
+    regression_tests_passed BOOLEAN NOT NULL DEFAULT FALSE,
+    passed_count INTEGER NOT NULL DEFAULT 0,
+    failed_count INTEGER NOT NULL DEFAULT 0,
+    error_count INTEGER NOT NULL DEFAULT 0,
+    duration_ms INTEGER NOT NULL DEFAULT 0,
+    stdout TEXT,
+    stderr TEXT,
+    suite_details JSONB,
+    error_message TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS ix_execution_reports_agent_run_id ON execution_reports (agent_run_id);

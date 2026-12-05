@@ -4,6 +4,10 @@ from app.schemas.agent_evaluation import (
     AgentRunRequest,
 )
 from app.schemas.analysis import RepositoryAnalysisResponse
+from app.schemas.execution_report import (
+    ExecuteAgentRunRequest,
+    ExecutionReportResponse,
+)
 from app.schemas.reference_implementation import (
     GeneratedPatchOutput,
     ReferenceImplementationResponse,
@@ -31,6 +35,8 @@ __all__ = [
     "AgentEvaluationRunResponse",
     "AgentProviderInfo",
     "AgentRunRequest",
+    "ExecuteAgentRunRequest",
+    "ExecutionReportResponse",
     "FeatureTaskResponse",
     "GeneratedPatchOutput",
     "GeneratedTaskBatch",
