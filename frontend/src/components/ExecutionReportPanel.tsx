@@ -6,6 +6,7 @@ import {
 import { ApiError } from '../api/repositories'
 import type { ExecutionReport } from '../types/executionReport'
 import { StatusBadge } from './StatusBadge'
+import { TestResultsBar } from './ui/Charts'
 
 interface ExecutionReportPanelProps {
   agentRunId: number
@@ -169,6 +170,12 @@ export function ExecutionReportPanel({
               </div>
             </div>
           </div>
+
+          <TestResultsBar
+            passed={report.passed_count}
+            failed={report.failed_count}
+            errors={report.error_count}
+          />
 
           {report.error_message && (
             <div className="rounded border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-rose-300">

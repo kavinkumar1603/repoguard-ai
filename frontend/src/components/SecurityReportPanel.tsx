@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ApiError } from '../api/repositories'
 import { fetchSecurityReport, runSecurityScan } from '../api/security'
 import type { SecurityQualityReport } from '../types/securityReport'
+import { SecurityBreakdownBar } from './ui/Charts'
 
 interface SecurityReportPanelProps {
   agentRunId: number
@@ -123,6 +124,12 @@ export function SecurityReportPanel({
               </div>
             </div>
           </div>
+
+          <SecurityBreakdownBar
+            newlyIntroduced={report.newly_introduced_count}
+            preExisting={report.pre_existing_count}
+            inconclusive={report.inconclusive_count}
+          />
 
           <div className="text-slate-400">
             Tools: <span className="font-mono text-slate-200">{report.tools_used.join(', ')}</span>

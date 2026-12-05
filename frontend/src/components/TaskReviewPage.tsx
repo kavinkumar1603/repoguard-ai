@@ -18,6 +18,7 @@ import { StatusBadge } from './StatusBadge'
 interface TaskReviewPageProps {
   repository: Repository
   onBack: () => void
+  onSelectForDetails?: (task: FeatureTask) => void
   onSelectForTests: (task: FeatureTask) => void
   onSelectForAgents: (task: FeatureTask) => void
 }
@@ -31,6 +32,7 @@ const COMPLEXITY_STYLES: Record<string, string> = {
 export function TaskReviewPage({
   repository,
   onBack,
+  onSelectForDetails,
   onSelectForTests,
   onSelectForAgents,
 }: TaskReviewPageProps) {
@@ -265,6 +267,15 @@ export function TaskReviewPage({
                 </div>
 
                 <div className="flex items-center gap-2">
+                  {onSelectForDetails && (
+                    <button
+                      type="button"
+                      onClick={() => onSelectForDetails(task)}
+                      className="rounded-md border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-indigo-500"
+                    >
+                      Details
+                    </button>
+                  )}
                   <button
                     type="button"
                     disabled={
