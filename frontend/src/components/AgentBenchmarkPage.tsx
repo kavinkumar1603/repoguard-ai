@@ -11,6 +11,7 @@ import type {
 } from '../types/agentEvaluation'
 import type { FeatureTask } from '../types/task'
 import { ExecutionReportPanel } from './ExecutionReportPanel'
+import { ScoreReportPanel } from './ScoreReportPanel'
 import { SecurityReportPanel } from './SecurityReportPanel'
 import { StatusBadge } from './StatusBadge'
 
@@ -296,6 +297,11 @@ export function AgentBenchmarkPage({ task, onBack }: AgentBenchmarkPageProps) {
               />
 
               <SecurityReportPanel
+                agentRunId={run.id}
+                disabled={run.status !== 'ready_for_evaluation'}
+              />
+
+              <ScoreReportPanel
                 agentRunId={run.id}
                 disabled={run.status !== 'ready_for_evaluation'}
               />

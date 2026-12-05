@@ -193,3 +193,26 @@ CREATE TABLE IF NOT EXISTS security_quality_reports (
 );
 
 CREATE INDEX IF NOT EXISTS ix_security_quality_reports_agent_run_id ON security_quality_reports (agent_run_id);
+
+CREATE TABLE IF NOT EXISTS evaluation_scores (
+    id SERIAL PRIMARY KEY,
+    agent_run_id INTEGER NOT NULL REFERENCES agent_evaluation_runs(id) ON DELETE CASCADE,
+    task_id INTEGER NOT NULL REFERENCES feature_tasks(id) ON DELETE CASCADE,
+    execution_report_id INTEGER NOT NULL REFERENCES execution_reports(id) ON DELETE CASCADE,
+    security_report_id INTEGER NOT NULL REFERENCES security_quality_reports(id) ON DELETE CASCADE,
+    feature_correctness_score DOUBLE PRECISION NOT NULL,
+    regression_safety_score DOUBLE PRECISION NOT NULL,
+    security_score DOUBLE PRECISION NOT NULL,
+    architecture_consistency_score DOUBLE PRECISION NOT NULL,
+    code_change_efficiency_score DOUBLE PRECISION NOT NULL,
+    total_score DOUBLE PRECISION NOT NULL,
+    critical_security_failure BOOLEAN NOT NULL DEFAULT FALSE,
+    critical_regression_failure BOOLEAN NOT NULL DEFAULT FALSE,
+    weights_used JSONB NOT NULL,
+    explanations JSONB NOT NULL,
+    scoring_evidence JSONB NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS ix_evaluation_scores_agent_run_id ON evaluation_scores (agent_run_id);

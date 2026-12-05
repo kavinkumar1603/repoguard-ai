@@ -4,6 +4,11 @@ from app.schemas.agent_evaluation import (
     AgentRunRequest,
 )
 from app.schemas.analysis import RepositoryAnalysisResponse
+from app.schemas.evaluation_score import (
+    ComputeScoreRequest,
+    EvaluationScoreResponse,
+    ScoringWeights,
+)
 from app.schemas.execution_report import (
     ExecuteAgentRunRequest,
     ExecutionReportResponse,
@@ -36,9 +41,12 @@ __all__ = [
     "AgentEvaluationRunResponse",
     "AgentProviderInfo",
     "AgentRunRequest",
+    "ComputeScoreRequest",
+    "EvaluationScoreResponse",
     "ExecuteAgentRunRequest",
     "ExecutionReportResponse",
     "FeatureTaskResponse",
+    "ScoringWeights",
     "GeneratedPatchOutput",
     "GeneratedTaskBatch",
     "GeneratedTaskCandidate",
