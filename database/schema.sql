@@ -58,3 +58,29 @@ CREATE TABLE IF NOT EXISTS feature_tasks (
 
 CREATE INDEX IF NOT EXISTS ix_feature_tasks_repository_id ON feature_tasks (repository_id);
 CREATE INDEX IF NOT EXISTS ix_feature_tasks_task_id ON feature_tasks (task_id);
+
+CREATE TABLE IF NOT EXISTS reference_implementations (
+    id SERIAL PRIMARY KEY,
+    task_id INTEGER NOT NULL REFERENCES feature_tasks(id) ON DELETE CASCADE,
+    repository_id INTEGER NOT NULL REFERENCES repositories(id) ON DELETE CASCADE,
+    starting_commit_hash VARCHAR(40) NOT NULL,
+    reference_commit_hash VARCHAR(40),
+    patch_content TEXT,
+    implementation_summary TEXT,
+    changed_files JSONB NOT NULL DEFAULT '[]'::jsonb,
+    original_tests_passed BOOLEAN NOT NULL DEFAULT FALSE,
+    test_output TEXT,
+    validation_passed BOOLEAN NOT NULL DEFAULT FALSE,
+    validation_details JSONB,
+    status VARCHAR(32) NOT NULL DEFAULT 'pending_review',
+    error_message TEXT,
+    model_name VARCHAR(100),
+    prompt_tokens INTEGER,
+    completion_tokens INTEGER,
+    total_tokens INTEGER,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS ix_reference_implementations_task_id ON reference_implementations (task_id);
+CREATE INDEX IF NOT EXISTS ix_reference_implementations_repository_id ON reference_implementations (repository_id);

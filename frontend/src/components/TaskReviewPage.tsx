@@ -11,6 +11,7 @@ import type {
   FeatureTask,
   TaskReviewStatus,
 } from '../types/task'
+import { ReferenceImplementationPanel } from './ReferenceImplementationPanel'
 import { StatusBadge } from './StatusBadge'
 
 interface TaskReviewPageProps {
@@ -358,6 +359,10 @@ export function TaskReviewPage({ repository, onBack }: TaskReviewPageProps) {
                   </ul>
                 </div>
               </div>
+
+              {task.status === 'approved' && (
+                <ReferenceImplementationPanel taskDbId={task.id} />
+              )}
             </article>
           ))}
         </div>

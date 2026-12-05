@@ -7,7 +7,12 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import init_db
-from app.routers import analysis_router, repositories_router, tasks_router
+from app.routers import (
+    analysis_router,
+    reference_implementations_router,
+    repositories_router,
+    tasks_router,
+)
 
 load_dotenv()
 
@@ -44,6 +49,7 @@ app.add_middleware(
 app.include_router(repositories_router)
 app.include_router(analysis_router)
 app.include_router(tasks_router)
+app.include_router(reference_implementations_router)
 
 
 @app.get("/health", tags=["Health"])
