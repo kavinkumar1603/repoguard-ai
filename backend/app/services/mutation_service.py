@@ -50,6 +50,9 @@ def run_single_test_file(
         return False, f"Unsupported test framework: {framework}"
 
     try:
+        env = os.environ.copy()
+        existing_pp = env.get("PYTHONPATH", "")
+        env["PYTHONPATH"] = f"{root}{os.pathsep}{existing_pp}" if existing_pp else str(root)
         res = subprocess.run(
             argv,
             cwd=str(root),
@@ -57,6 +60,7 @@ def run_single_test_file(
             capture_output=True,
             text=True,
             timeout=timeout,
+            env=env,
         )
         output = f"$ {' '.join(argv)} (exit={res.returncode})\n{res.stdout}\n{res.stderr}".strip()
         return res.returncode == 0, output

@@ -133,6 +133,8 @@ def build_docker_run_args(
         "-e",
         "PYTHONDONTWRITEBYTECODE=1",
         "-e",
+        "PYTHONPATH=/workspace",
+        "-e",
         "CI=true",
         "-v",
         f"{resolved_wt}:/workspace:rw",
