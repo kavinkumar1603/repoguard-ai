@@ -5,6 +5,7 @@ import {
   deleteRepository,
   fetchRepositories,
 } from './api/repositories'
+import { AgentBenchmarkPage } from './components/AgentBenchmarkPage'
 import { ConnectRepositoryForm } from './components/ConnectRepositoryForm'
 import { RepositoryAnalysisPage } from './components/RepositoryAnalysisPage'
 import { RepositoryList } from './components/RepositoryList'
@@ -18,6 +19,7 @@ type ActiveView =
   | { page: 'analysis'; repo: Repository }
   | { page: 'tasks'; repo: Repository }
   | { page: 'tests'; repo: Repository; task: FeatureTask }
+  | { page: 'agents'; repo: Repository; task: FeatureTask }
 
 function App() {
   const [repositories, setRepositories] = useState<Repository[]>([])
@@ -153,9 +155,19 @@ function App() {
             onSelectForTests={(task) =>
               setActiveView({ page: 'tests', repo: activeView.repo, task })
             }
+            onSelectForAgents={(task) =>
+              setActiveView({ page: 'agents', repo: activeView.repo, task })
+            }
           />
         ) : activeView.page === 'tests' ? (
           <TestSuitePage
+            task={activeView.task}
+            onBack={() =>
+              setActiveView({ page: 'tasks', repo: activeView.repo })
+            }
+          />
+        ) : activeView.page === 'agents' ? (
+          <AgentBenchmarkPage
             task={activeView.task}
             onBack={() =>
               setActiveView({ page: 'tasks', repo: activeView.repo })

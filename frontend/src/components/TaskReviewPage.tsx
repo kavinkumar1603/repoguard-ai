@@ -18,6 +18,7 @@ interface TaskReviewPageProps {
   repository: Repository
   onBack: () => void
   onSelectForTests: (task: FeatureTask) => void
+  onSelectForAgents: (task: FeatureTask) => void
 }
 
 const COMPLEXITY_STYLES: Record<string, string> = {
@@ -30,6 +31,7 @@ export function TaskReviewPage({
   repository,
   onBack,
   onSelectForTests,
+  onSelectForAgents,
 }: TaskReviewPageProps) {
   const [tasks, setTasks] = useState<FeatureTask[]>([])
   const [isLoading, setIsLoading] = useState(true)
@@ -367,13 +369,20 @@ export function TaskReviewPage({
 
               {task.status === 'approved' && (
                 <>
-                  <div className="pt-2 flex justify-end">
+                  <div className="pt-2 flex flex-wrap justify-end gap-2">
                     <button
                       type="button"
                       onClick={() => onSelectForTests(task)}
                       className="rounded-md border border-indigo-500/40 bg-indigo-500/10 px-3 py-1.5 text-xs font-semibold text-indigo-300 transition hover:bg-indigo-500/20"
                     >
                       Open Automated Test Suite &rarr;
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onSelectForAgents(task)}
+                      className="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
+                    >
+                      Run Benchmark Agents &rarr;
                     </button>
                   </div>
                   <ReferenceImplementationPanel taskDbId={task.id} />

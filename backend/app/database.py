@@ -37,6 +37,7 @@ def get_db() -> Generator[Session, None, None]:
 def init_db() -> None:
     """Create database tables if they do not exist."""
     from app.models import (  # noqa: F401
+        agent_evaluation,
         analysis,
         reference_implementation,
         repository,

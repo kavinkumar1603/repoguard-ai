@@ -1,3 +1,4 @@
+from app.routers.agent_evaluations import router as agent_evaluations_router
 from app.routers.analysis import router as analysis_router
 from app.routers.reference_implementations import (
     router as reference_implementations_router,
@@ -7,6 +8,7 @@ from app.routers.tasks import router as tasks_router
 from app.routers.test_suites import router as test_suites_router
 
 __all__ = [
+    "agent_evaluations_router",
     "analysis_router",
     "reference_implementations_router",
     "repositories_router",

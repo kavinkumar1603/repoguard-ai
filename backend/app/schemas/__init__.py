@@ -1,3 +1,8 @@
+from app.schemas.agent_evaluation import (
+    AgentEvaluationRunResponse,
+    AgentProviderInfo,
+    AgentRunRequest,
+)
 from app.schemas.analysis import RepositoryAnalysisResponse
 from app.schemas.reference_implementation import (
     GeneratedPatchOutput,
@@ -23,6 +28,9 @@ from app.schemas.test_suite import (
 
 __all__ = [
     "AIUsageSummary",
+    "AgentEvaluationRunResponse",
+    "AgentProviderInfo",
+    "AgentRunRequest",
     "FeatureTaskResponse",
     "GeneratedPatchOutput",
     "GeneratedTaskBatch",

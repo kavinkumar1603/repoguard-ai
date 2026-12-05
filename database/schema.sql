@@ -120,3 +120,28 @@ CREATE TABLE IF NOT EXISTS test_suites (
 
 CREATE INDEX IF NOT EXISTS ix_test_suites_task_id ON test_suites (task_id);
 CREATE INDEX IF NOT EXISTS ix_test_suites_repository_id ON test_suites (repository_id);
+
+CREATE TABLE IF NOT EXISTS agent_evaluation_runs (
+    id SERIAL PRIMARY KEY,
+    task_id INTEGER NOT NULL REFERENCES feature_tasks(id) ON DELETE CASCADE,
+    repository_id INTEGER NOT NULL REFERENCES repositories(id) ON DELETE CASCADE,
+    provider VARCHAR(64) NOT NULL,
+    model_name VARCHAR(100) NOT NULL,
+    starting_commit_hash VARCHAR(40) NOT NULL,
+    agent_commit_hash VARCHAR(40),
+    agent_summary TEXT,
+    agent_patch TEXT,
+    modified_files JSONB NOT NULL DEFAULT '[]'::jsonb,
+    status VARCHAR(32) NOT NULL DEFAULT 'pending',
+    error_message TEXT,
+    execution_time_ms INTEGER,
+    prompt_tokens INTEGER,
+    completion_tokens INTEGER,
+    total_tokens INTEGER,
+    agent_config JSONB,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS ix_agent_evaluation_runs_task_id ON agent_evaluation_runs (task_id);
+CREATE INDEX IF NOT EXISTS ix_agent_evaluation_runs_repository_id ON agent_evaluation_runs (repository_id);
