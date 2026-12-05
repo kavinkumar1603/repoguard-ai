@@ -36,6 +36,7 @@ frontend/dist-ssr/
 # Controlled workspace for cloned repositories
 workspace/
 backend/workspace/
+task_packages/*.zip
 
 # Logs
 *.log

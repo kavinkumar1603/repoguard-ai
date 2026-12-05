@@ -4,6 +4,7 @@ from app.schemas.agent_evaluation import (
     AgentRunRequest,
 )
 from app.schemas.analysis import RepositoryAnalysisResponse
+from app.schemas.benchmark_package import BenchmarkPackageResponse
 from app.schemas.evaluation_score import (
     ComputeScoreRequest,
     EvaluationScoreResponse,
@@ -41,6 +42,7 @@ __all__ = [
     "AgentEvaluationRunResponse",
     "AgentProviderInfo",
     "AgentRunRequest",
+    "BenchmarkPackageResponse",
     "ComputeScoreRequest",
     "EvaluationScoreResponse",
     "ExecuteAgentRunRequest",

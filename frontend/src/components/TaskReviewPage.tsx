@@ -11,6 +11,7 @@ import type {
   FeatureTask,
   TaskReviewStatus,
 } from '../types/task'
+import { BenchmarkPackagePanel } from './BenchmarkPackagePanel'
 import { ReferenceImplementationPanel } from './ReferenceImplementationPanel'
 import { StatusBadge } from './StatusBadge'
 
@@ -386,6 +387,7 @@ export function TaskReviewPage({
                     </button>
                   </div>
                   <ReferenceImplementationPanel taskDbId={task.id} />
+                  <BenchmarkPackagePanel taskDbId={task.id} />
                 </>
               )}
             </article>

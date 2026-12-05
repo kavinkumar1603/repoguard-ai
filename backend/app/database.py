@@ -39,6 +39,7 @@ def init_db() -> None:
     from app.models import (  # noqa: F401
         agent_evaluation,
         analysis,
+        benchmark_package,
         evaluation_score,
         execution_report,
         reference_implementation,

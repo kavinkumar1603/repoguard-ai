@@ -216,3 +216,24 @@ CREATE TABLE IF NOT EXISTS evaluation_scores (
 );
 
 CREATE INDEX IF NOT EXISTS ix_evaluation_scores_agent_run_id ON evaluation_scores (agent_run_id);
+
+CREATE TABLE IF NOT EXISTS benchmark_packages (
+    id SERIAL PRIMARY KEY,
+    task_id INTEGER NOT NULL REFERENCES feature_tasks(id) ON DELETE CASCADE,
+    repository_id INTEGER NOT NULL REFERENCES repositories(id) ON DELETE CASCADE,
+    reference_implementation_id INTEGER NOT NULL REFERENCES reference_implementations(id) ON DELETE CASCADE,
+    test_suite_id INTEGER NOT NULL REFERENCES test_suites(id) ON DELETE CASCADE,
+    package_code VARCHAR(100) NOT NULL UNIQUE,
+    archive_path VARCHAR(1000) NOT NULL,
+    archive_sha256 VARCHAR(64) NOT NULL,
+    package_manifest JSONB NOT NULL,
+    validation_passed BOOLEAN NOT NULL DEFAULT FALSE,
+    independent_execution_verified BOOLEAN NOT NULL DEFAULT FALSE,
+    validation_report JSONB NOT NULL,
+    status VARCHAR(32) NOT NULL DEFAULT 'ready',
+    error_message TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS ix_benchmark_packages_task_id ON benchmark_packages (task_id);
