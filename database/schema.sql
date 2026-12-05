@@ -169,3 +169,27 @@ CREATE TABLE IF NOT EXISTS execution_reports (
 );
 
 CREATE INDEX IF NOT EXISTS ix_execution_reports_agent_run_id ON execution_reports (agent_run_id);
+
+CREATE TABLE IF NOT EXISTS security_quality_reports (
+    id SERIAL PRIMARY KEY,
+    agent_run_id INTEGER NOT NULL REFERENCES agent_evaluation_runs(id) ON DELETE CASCADE,
+    task_id INTEGER NOT NULL REFERENCES feature_tasks(id) ON DELETE CASCADE,
+    starting_commit_hash VARCHAR(40) NOT NULL,
+    agent_commit_hash VARCHAR(40) NOT NULL,
+    status VARCHAR(32) NOT NULL DEFAULT 'completed',
+    tools_used JSONB NOT NULL DEFAULT '[]'::jsonb,
+    modified_files JSONB NOT NULL DEFAULT '[]'::jsonb,
+    added_dependencies JSONB NOT NULL DEFAULT '[]'::jsonb,
+    removed_dependencies JSONB NOT NULL DEFAULT '[]'::jsonb,
+    auth_changes JSONB NOT NULL DEFAULT '[]'::jsonb,
+    findings JSONB NOT NULL DEFAULT '[]'::jsonb,
+    newly_introduced_count INTEGER NOT NULL DEFAULT 0,
+    pre_existing_count INTEGER NOT NULL DEFAULT 0,
+    inconclusive_count INTEGER NOT NULL DEFAULT 0,
+    disclaimer TEXT NOT NULL,
+    error_message TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS ix_security_quality_reports_agent_run_id ON security_quality_reports (agent_run_id);

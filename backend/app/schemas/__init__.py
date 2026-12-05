@@ -14,6 +14,7 @@ from app.schemas.reference_implementation import (
     ReferenceImplementationReviewRequest,
 )
 from app.schemas.repository import RepositoryCreateRequest, RepositoryResponse
+from app.schemas.security_report import SecurityQualityReportResponse
 from app.schemas.task import (
     AIUsageSummary,
     FeatureTaskResponse,
@@ -48,6 +49,7 @@ __all__ = [
     "RepositoryAnalysisResponse",
     "RepositoryCreateRequest",
     "RepositoryResponse",
+    "SecurityQualityReportResponse",
     "TaskGenerateRequest",
     "TaskGenerationResponse",
     "TaskReviewRequest",

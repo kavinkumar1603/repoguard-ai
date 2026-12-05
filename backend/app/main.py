@@ -13,6 +13,7 @@ from app.routers import (
     executions_router,
     reference_implementations_router,
     repositories_router,
+    security_router,
     tasks_router,
     test_suites_router,
 )
@@ -56,6 +57,7 @@ app.include_router(reference_implementations_router)
 app.include_router(test_suites_router)
 app.include_router(agent_evaluations_router)
 app.include_router(executions_router)
+app.include_router(security_router)
 
 
 @app.get("/health", tags=["Health"])

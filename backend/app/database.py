@@ -42,6 +42,7 @@ def init_db() -> None:
         execution_report,
         reference_implementation,
         repository,
+        security_report,
         task,
         test_suite,
     )

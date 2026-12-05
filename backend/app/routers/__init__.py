@@ -5,6 +5,7 @@ from app.routers.reference_implementations import (
     router as reference_implementations_router,
 )
 from app.routers.repositories import router as repositories_router
+from app.routers.security import router as security_router
 from app.routers.tasks import router as tasks_router
 from app.routers.test_suites import router as test_suites_router
 
@@ -14,6 +15,7 @@ __all__ = [
     "executions_router",
     "reference_implementations_router",
     "repositories_router",
+    "security_router",
     "tasks_router",
     "test_suites_router",
 ]
