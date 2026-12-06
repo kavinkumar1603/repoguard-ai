@@ -7,16 +7,13 @@ from app.models.task import FeatureTask
 MAX_FILE_CHARS = 12_000
 
 REFERENCE_SYSTEM_INSTRUCTION = """You are RepoGuard AI, a senior software engineer.
-Generate a clean, minimal, working unified Git patch (`git diff` format) that implements
-the approved feature-development task on top of the provided codebase.
+Implement the approved feature-development task on top of the provided codebase.
 
 Rules:
-1. Output valid JSON matching the schema with `summary`, `patch`, and `expected_changed_files`.
-2. `patch` MUST be a valid unified Git diff using `--- a/<path>` and `+++ b/<path>` headers
-   (or `--- /dev/null` for new files) and accurate `@@ -line,count +line,count @@` hunks.
-3. Only modify or add files necessary for the task; preserve all `unchanged_functionality`.
-4. Do NOT modify `.env`, secrets, lockfiles, or `.git` files.
-5. Follow the repository's existing frameworks, style, and error handling conventions."""
+1. Output valid JSON matching the schema with `summary` and `file_changes` (each item having `path` and full updated `content`).
+2. Only modify or add files necessary for the task; preserve all existing methods, tests, and `unchanged_functionality`.
+3. Do NOT modify `.env`, secrets, lockfiles, or `.git` files.
+4. Follow the repository's existing frameworks, style, and error handling conventions."""
 
 
 def collect_task_file_context(

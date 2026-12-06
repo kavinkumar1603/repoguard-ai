@@ -4,6 +4,20 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
+class GeneratedFileChange(BaseModel):
+    """A single modified or added file produced by the model."""
+
+    path: str = Field(..., min_length=1, max_length=500)
+    content: str
+
+
+class GeneratedImplementationOutput(BaseModel):
+    """Structured file-changes output from Gemini, converted deterministically to a Git diff."""
+
+    summary: str = Field(..., min_length=15, max_length=2000)
+    file_changes: list[GeneratedFileChange] = Field(..., min_length=1)
+
+
 class GeneratedPatchOutput(BaseModel):
     """Structured JSON output expected from Gemini when generating a reference patch."""
 

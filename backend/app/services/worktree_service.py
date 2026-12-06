@@ -1,9 +1,12 @@
+import difflib
 import os
 import re
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+
+from app.schemas.reference_implementation import GeneratedFileChange
 
 from app.services.git_service import force_rmtree
 
@@ -114,6 +117,58 @@ def cleanup_worktree(repo_path: Path, worktree_path: Path) -> None:
         )
     if resolved.exists():
         force_rmtree(resolved)
+
+
+def build_unified_diff_from_file_changes(
+    worktree_path: Path,
+    file_changes: list[GeneratedFileChange],
+) -> str:
+    """Convert full-file changes into an exact unified Git diff against worktree_path."""
+    root = worktree_path.resolve()
+    diff_chunks: list[str] = []
+
+    for change in file_changes:
+        rel_path = change.path.strip().lstrip("./").replace("\\", "/")
+        if not rel_path or rel_path.startswith("/") or (len(rel_path) >= 2 and rel_path[1] == ":"):
+            raise InvalidPatchError(f"Unsafe file path in generated changes: {change.path}")
+        parts = Path(rel_path).parts
+        if ".." in parts or ".git" in parts:
+            raise InvalidPatchError(f"Unsafe path traversal in generated changes: {change.path}")
+        lower_name = Path(rel_path).name.lower()
+        if (lower_name.startswith(".env") and lower_name != ".env.example") or lower_name.endswith(
+            (".pem", ".key", ".p12", ".pfx")
+        ):
+            raise InvalidPatchError(f"Change targets restricted secret file: {rel_path}")
+
+        target = (root / rel_path).resolve()
+        if not target.is_relative_to(root):
+            raise InvalidPatchError(f"Resolved path escapes worktree: {rel_path}")
+
+        if target.is_file():
+            orig_lines = target.read_text(encoding="utf-8", errors="replace").splitlines(keepends=True)
+            from_file = f"a/{rel_path}"
+        else:
+            orig_lines = []
+            from_file = "/dev/null"
+
+        new_text = change.content if change.content.endswith("\n") else f"{change.content}\n"
+        new_lines = new_text.splitlines(keepends=True)
+
+        diff_lines = list(
+            difflib.unified_diff(
+                orig_lines,
+                new_lines,
+                fromfile=from_file,
+                tofile=f"b/{rel_path}",
+            )
+        )
+        if diff_lines:
+            diff_chunks.append(f"diff --git a/{rel_path} b/{rel_path}\n" + "".join(diff_lines))
+
+    if not diff_chunks:
+        raise InvalidPatchError("Generated file changes produced no diff.")
+
+    return "\n".join(diff_chunks)
 
 
 def validate_patch_safety(patch_text: str) -> list[str]:

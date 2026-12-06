@@ -11,7 +11,10 @@ from sqlalchemy.orm import Session
 from app.models.reference_implementation import ReferenceImplementation
 from app.models.repository import Repository
 from app.models.task import FeatureTask
-from app.schemas.reference_implementation import GeneratedPatchOutput
+from app.schemas.reference_implementation import (
+    GeneratedImplementationOutput,
+    GeneratedPatchOutput,
+)
 from app.services.ai import (
     REFERENCE_SYSTEM_INSTRUCTION,
     GeminiService,
@@ -24,6 +27,7 @@ from app.services.worktree_service import (
     InvalidPatchError,
     WorktreeError,
     apply_and_commit_patch,
+    build_unified_diff_from_file_changes,
     cleanup_worktree,
     create_isolated_worktree,
 )
@@ -203,7 +207,7 @@ def generate_reference_implementation(
         patch_out, usage = service.generate_structured(
             prompt=prompt,
             system_instruction=REFERENCE_SYSTEM_INSTRUCTION,
-            response_schema=GeneratedPatchOutput,
+            response_schema=GeneratedImplementationOutput,
         )
 
         ref.model_name = usage.model_name
@@ -211,11 +215,20 @@ def generate_reference_implementation(
         ref.completion_tokens = usage.completion_tokens
         ref.total_tokens = usage.total_tokens
         ref.implementation_summary = patch_out.summary
-        ref.patch_content = patch_out.patch
+
+        if isinstance(patch_out, GeneratedPatchOutput):
+            patch_text = patch_out.patch
+        else:
+            patch_text = build_unified_diff_from_file_changes(
+                worktree_path=worktree_path,
+                file_changes=patch_out.file_changes,
+            )
+
+        ref.patch_content = patch_text
 
         ref_commit, changed_files = apply_and_commit_patch(
             worktree_path=worktree_path,
-            patch_text=patch_out.patch,
+            patch_text=patch_text,
             commit_message=f"ref({task.task_id}): {task.title}",
         )
         ref.reference_commit_hash = ref_commit

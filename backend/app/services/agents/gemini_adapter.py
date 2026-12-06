@@ -1,8 +1,12 @@
 import concurrent.futures
+import difflib
 import json
 import os
 
-from app.schemas.reference_implementation import GeneratedPatchOutput
+from app.schemas.reference_implementation import (
+    GeneratedImplementationOutput,
+    GeneratedPatchOutput,
+)
 from app.services.agents.base import (
     AgentExecutionError,
     AgentPatchResult,
@@ -23,9 +27,8 @@ and allowed source file contents.
 Task Execution Instructions:
 1. Implement all functional requirements and acceptance criteria cleanly.
 2. Respect all technical constraints, edge cases, and unchanged functionality.
-3. Return your solution explicitly as a unified Git patch (`--- a/<path>`, `+++ b/<path>`, `@@ ... @@`).
-4. Do NOT modify `.env`, secrets, lockfiles, or `.git` files.
-5. Output valid JSON matching the schema (`summary`, `patch`, `expected_changed_files`)."""
+3. Output valid JSON matching the schema (`summary` and `file_changes`, where each entry has `path` and the complete updated `content`).
+4. Do NOT modify `.env`, secrets, lockfiles, or `.git` files."""
 
 
 def _build_agent_prompt(context: CodingAgentContext) -> str:
@@ -69,7 +72,7 @@ class GeminiCodingAgentAdapter(BaseCodingAgentAdapter):
             return service.generate_structured(
                 prompt=prompt,
                 system_instruction=AGENT_SYSTEM_INSTRUCTION,
-                response_schema=GeneratedPatchOutput,
+                response_schema=GeneratedImplementationOutput,
                 temperature=context.temperature,
             )
 
@@ -86,10 +89,43 @@ class GeminiCodingAgentAdapter(BaseCodingAgentAdapter):
         finally:
             executor.shutdown(wait=False, cancel_futures=True)
 
+        if isinstance(parsed, GeneratedPatchOutput):
+            patch_text = parsed.patch
+            changed_paths = parsed.expected_changed_files
+        else:
+            diff_chunks: list[str] = []
+            changed_paths = []
+            for change in parsed.file_changes:
+                rel = change.path.strip().lstrip("./").replace("\\", "/")
+                changed_paths.append(rel)
+                orig_text = context.allowed_file_contents.get(rel)
+                orig_lines = (
+                    orig_text.splitlines(keepends=True) if orig_text is not None else []
+                )
+                from_file = f"a/{rel}" if orig_text is not None else "/dev/null"
+                new_text = (
+                    change.content
+                    if change.content.endswith("\n")
+                    else f"{change.content}\n"
+                )
+                diff_lines = list(
+                    difflib.unified_diff(
+                        orig_lines,
+                        new_text.splitlines(keepends=True),
+                        fromfile=from_file,
+                        tofile=f"b/{rel}",
+                    )
+                )
+                if diff_lines:
+                    diff_chunks.append(
+                        f"diff --git a/{rel} b/{rel}\n" + "".join(diff_lines)
+                    )
+            patch_text = "\n".join(diff_chunks)
+
         return AgentPatchResult(
             summary=parsed.summary,
-            patch=parsed.patch,
-            expected_changed_files=parsed.expected_changed_files,
+            patch=patch_text,
+            expected_changed_files=changed_paths,
             model_name=usage.model_name,
             prompt_tokens=usage.prompt_tokens,
             completion_tokens=usage.completion_tokens,
