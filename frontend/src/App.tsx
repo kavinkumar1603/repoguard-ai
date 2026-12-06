@@ -127,7 +127,7 @@ function App() {
     return () => {
       cancelled = true
     }
-  }, [activeRepoId])
+  }, [activeRepoId, activePage])
 
   async function handleConnect(url: string) {
     setIsSubmitting(true)
