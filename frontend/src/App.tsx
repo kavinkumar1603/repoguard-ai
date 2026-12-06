@@ -10,7 +10,8 @@ import { AgentBenchmarkPage } from './components/AgentBenchmarkPage'
 import { ConnectRepositoryForm } from './components/ConnectRepositoryForm'
 import { RepositoryAnalysisPage } from './components/RepositoryAnalysisPage'
 import { RepositoryList } from './components/RepositoryList'
-import { type PageId, SidebarNav } from './components/SidebarNav'
+import { SidebarNav } from './components/SidebarNav'
+import { PAGE_TITLES, type PageId } from './types/navigation'
 import { TaskReviewPage } from './components/TaskReviewPage'
 import { TestSuitePage } from './components/TestSuitePage'
 import { AgentComparisonPage } from './components/pages/AgentComparisonPage'
@@ -303,35 +304,57 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col lg:flex-row">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-slate-800 lg:bg-slate-900/60 lg:p-4 lg:shrink-0">
-        <div className="px-3 pb-5 mb-4 border-b border-slate-800">
-          <h1 className="text-lg font-bold tracking-tight text-white">
-            RepoGuard AI
-          </h1>
-          <p className="text-[11px] text-slate-400">
-            Engineering Benchmark Suite
-          </p>
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-zinc-800/80 lg:bg-zinc-950 lg:p-4 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto">
+        <div className="flex items-center gap-2.5 px-2.5 pb-4 mb-5 border-b border-zinc-800/80">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 shadow-sm shadow-indigo-500/25">
+            <svg
+              className="h-4 w-4 text-white"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+              />
+            </svg>
+          </div>
+          <div>
+            <h1 className="text-sm font-bold tracking-tight text-white">
+              RepoGuard AI
+            </h1>
+            <p className="text-[11px] text-zinc-500">Benchmarking Suite</p>
+          </div>
         </div>
         <SidebarNav activePage={activePage} onSelectPage={navigateTo} />
       </aside>
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="border-b border-slate-800 bg-slate-900/60 px-4 py-3 sm:px-6">
+        <header className="sticky top-0 z-20 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md px-4 py-3 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setMobileNavOpen((prev) => !prev)}
-                className="lg:hidden rounded-md border border-slate-700 px-2.5 py-1 text-xs font-medium text-slate-200"
+                className="lg:hidden rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800"
               >
                 Menu
               </button>
-              <span className="lg:hidden font-bold text-white text-sm">
-                RepoGuard AI
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="lg:hidden font-bold text-white text-sm">
+                  RepoGuard AI
+                </span>
+                <span className="lg:hidden text-zinc-600">/</span>
+                <span className="text-sm font-semibold text-zinc-200">
+                  {PAGE_TITLES[activePage]}
+                </span>
+              </div>
             </div>
 
             {/* Active Context Selectors */}
@@ -341,7 +364,7 @@ function App() {
                   aria-label="Active repository"
                   value={selectedRepo?.id ?? ''}
                   onChange={(e) => setSelectedRepoId(Number(e.target.value))}
-                  className="rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-slate-200"
+                  className="rounded-lg border border-zinc-800 bg-zinc-900/90 px-2.5 py-1.5 text-zinc-200 focus:border-indigo-500 focus:outline-none"
                 >
                   {repositories.map((r) => (
                     <option key={r.id} value={r.id}>
@@ -356,7 +379,7 @@ function App() {
                   aria-label="Active task"
                   value={selectedTask?.id ?? ''}
                   onChange={(e) => setSelectedTaskId(Number(e.target.value))}
-                  className="rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-slate-200 max-w-xs"
+                  className="rounded-lg border border-zinc-800 bg-zinc-900/90 px-2.5 py-1.5 text-zinc-200 max-w-xs focus:border-indigo-500 focus:outline-none"
                 >
                   {tasks.map((t) => (
                     <option key={t.id} value={t.id}>
@@ -369,21 +392,35 @@ function App() {
               <button
                 type="button"
                 onClick={() => void loadRepositories()}
-                className="rounded-md border border-slate-700 px-2.5 py-1.5 font-medium text-slate-300 hover:border-slate-500 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 font-medium text-zinc-300 transition hover:border-zinc-700 hover:bg-zinc-800 hover:text-white"
               >
-                Refresh
+                <svg
+                  className="h-3.5 w-3.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                  />
+                </svg>
+                <span>Refresh</span>
               </button>
             </div>
           </div>
 
           {mobileNavOpen && (
-            <div className="mt-3 pt-3 border-t border-slate-800 lg:hidden">
+            <div className="mt-3 pt-3 border-t border-zinc-800 lg:hidden">
               <SidebarNav activePage={activePage} onSelectPage={navigateTo} />
             </div>
           )}
         </header>
 
-        <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-6 sm:px-6">
+        <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-7 sm:px-8">
           {renderPage()}
         </main>
       </div>

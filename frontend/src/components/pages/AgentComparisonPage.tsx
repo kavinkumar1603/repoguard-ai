@@ -90,17 +90,17 @@ export function AgentComparisonPage({ task }: AgentComparisonPageProps) {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+      <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5">
         <h2 className="text-xl font-bold text-white">
           Agent Comparison &mdash; {task.task_id}
         </h2>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-zinc-400">
           Objective 100-point benchmark comparison across evaluated coding agent
           runs.
         </p>
       </div>
 
-      <section className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-4">
+      <section className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-4">
         <h3 className="text-sm font-semibold text-white">
           Total Benchmark Score Comparison
         </h3>
@@ -123,9 +123,9 @@ export function AgentComparisonPage({ task }: AgentComparisonPageProps) {
         />
       </section>
 
-      <section className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 overflow-x-auto">
+      <section className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-slate-800 text-slate-400">
+          <thead className="border-b border-zinc-800 text-zinc-400">
             <tr>
               <th className="py-2 pr-4">Agent Run</th>
               <th className="py-2 pr-4">Correctness</th>
@@ -138,7 +138,7 @@ export function AgentComparisonPage({ task }: AgentComparisonPageProps) {
               <th className="py-2">Flags</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/70 text-slate-200 font-mono">
+          <tbody className="divide-y divide-slate-800/70 text-zinc-200 font-mono">
             {scores.map((s) => {
               const run = runById.get(s.agent_run_id)
               return (
@@ -147,7 +147,7 @@ export function AgentComparisonPage({ task }: AgentComparisonPageProps) {
                     <div className="font-semibold text-white">
                       {run ? `${run.provider} / ${run.model_name}` : `Run #${s.agent_run_id}`}
                     </div>
-                    <div className="text-[11px] text-slate-400">
+                    <div className="text-[11px] text-zinc-400">
                       Run #{s.agent_run_id}
                     </div>
                   </td>
@@ -159,7 +159,7 @@ export function AgentComparisonPage({ task }: AgentComparisonPageProps) {
                   <td className="py-2.5 pr-4 font-bold text-indigo-300">
                     {s.total_score}
                   </td>
-                  <td className="py-2.5 pr-4 text-slate-400">
+                  <td className="py-2.5 pr-4 text-zinc-400">
                     {run?.execution_time_ms ?? '-'}ms / {run?.total_tokens ?? '-'}tok
                   </td>
                   <td className="py-2.5 font-sans">

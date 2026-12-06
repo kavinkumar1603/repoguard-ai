@@ -68,9 +68,9 @@ export function ExecutionReportPanel({
   }
 
   return (
-    <div className="mt-3 rounded-lg border border-slate-800 bg-slate-950/70 p-3 space-y-2.5 text-xs">
+    <div className="mt-3 rounded-lg border border-zinc-800 bg-zinc-950/70 p-3 space-y-2.5 text-xs">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-semibold text-slate-200">
+        <span className="font-semibold text-zinc-200">
           Docker Sandbox Execution
         </span>
         <button
@@ -97,26 +97,26 @@ export function ExecutionReportPanel({
       )}
 
       {isLoading ? (
-        <p className="text-slate-400">Checking execution report...</p>
+        <p className="text-zinc-400">Checking execution report...</p>
       ) : !report ? (
-        <p className="text-slate-400">
+        <p className="text-zinc-400">
           Not executed in Docker yet.
         </p>
       ) : (
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <StatusBadge label="Result" status={report.status} />
-            <span className="font-mono text-slate-400">
+            <span className="font-mono text-zinc-400">
               Image: {report.docker_image}
             </span>
-            <span className="font-mono text-slate-400">
+            <span className="font-mono text-zinc-400">
               Duration: {report.duration_ms} ms
             </span>
           </div>
 
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-            <div className="rounded border border-slate-800 bg-slate-900 p-2">
-              <div className="text-slate-400">Original</div>
+            <div className="rounded border border-zinc-800 bg-zinc-900 p-2">
+              <div className="text-zinc-400">Original</div>
               <div
                 className={
                   report.original_tests_passed
@@ -127,8 +127,8 @@ export function ExecutionReportPanel({
                 {report.original_tests_passed ? 'Passed' : 'Failed'}
               </div>
             </div>
-            <div className="rounded border border-slate-800 bg-slate-900 p-2">
-              <div className="text-slate-400">Functional</div>
+            <div className="rounded border border-zinc-800 bg-zinc-900 p-2">
+              <div className="text-zinc-400">Functional</div>
               <div
                 className={
                   report.functional_tests_passed
@@ -139,8 +139,8 @@ export function ExecutionReportPanel({
                 {report.functional_tests_passed ? 'Passed' : 'Failed'}
               </div>
             </div>
-            <div className="rounded border border-slate-800 bg-slate-900 p-2">
-              <div className="text-slate-400">Regression</div>
+            <div className="rounded border border-zinc-800 bg-zinc-900 p-2">
+              <div className="text-zinc-400">Regression</div>
               <div
                 className={
                   report.regression_tests_passed
@@ -151,20 +151,20 @@ export function ExecutionReportPanel({
                 {report.regression_tests_passed ? 'Passed' : 'Failed'}
               </div>
             </div>
-            <div className="rounded border border-slate-800 bg-slate-900 p-2">
-              <div className="text-slate-400">Passed</div>
+            <div className="rounded border border-zinc-800 bg-zinc-900 p-2">
+              <div className="text-zinc-400">Passed</div>
               <div className="font-mono text-emerald-300">
                 {report.passed_count}
               </div>
             </div>
-            <div className="rounded border border-slate-800 bg-slate-900 p-2">
-              <div className="text-slate-400">Failed</div>
+            <div className="rounded border border-zinc-800 bg-zinc-900 p-2">
+              <div className="text-zinc-400">Failed</div>
               <div className="font-mono text-rose-300">
                 {report.failed_count}
               </div>
             </div>
-            <div className="rounded border border-slate-800 bg-slate-900 p-2">
-              <div className="text-slate-400">Errors</div>
+            <div className="rounded border border-zinc-800 bg-zinc-900 p-2">
+              <div className="text-zinc-400">Errors</div>
               <div className="font-mono text-amber-300">
                 {report.error_count}
               </div>
@@ -184,17 +184,17 @@ export function ExecutionReportPanel({
           )}
 
           {(report.stdout || report.stderr) && (
-            <details className="rounded border border-slate-800 bg-slate-900 p-2">
-              <summary className="cursor-pointer font-medium text-slate-200">
+            <details className="rounded border border-zinc-800 bg-zinc-900 p-2">
+              <summary className="cursor-pointer font-medium text-zinc-200">
                 Container Execution Logs
               </summary>
               {report.stdout && (
-                <pre className="mt-2 max-h-48 overflow-auto rounded bg-slate-950 p-2 font-mono text-[11px] text-slate-200">
+                <pre className="mt-2 max-h-48 overflow-auto rounded bg-zinc-950 p-2 font-mono text-[11px] text-zinc-200">
                   {report.stdout}
                 </pre>
               )}
               {report.stderr && (
-                <pre className="mt-2 max-h-48 overflow-auto rounded bg-slate-950 p-2 font-mono text-[11px] text-rose-300">
+                <pre className="mt-2 max-h-48 overflow-auto rounded bg-zinc-950 p-2 font-mono text-[11px] text-rose-300">
                   {report.stderr}
                 </pre>
               )}

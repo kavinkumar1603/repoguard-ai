@@ -26,8 +26,8 @@ function VerificationPill({
   failText?: string
 }) {
   return (
-    <div className="rounded-lg border border-slate-800 bg-slate-950/70 p-3">
-      <div className="text-xs text-slate-400">{label}</div>
+    <div className="rounded-lg border border-zinc-800 bg-zinc-950/70 p-3">
+      <div className="text-xs text-zinc-400">{label}</div>
       <div
         className={`mt-1 text-sm font-semibold ${
           passed ? 'text-emerald-300' : 'text-rose-300'
@@ -111,7 +111,7 @@ export function TestSuitePage({ task, onBack }: TestSuitePageProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-zinc-800 bg-zinc-900/70 p-5">
         <div className="space-y-1">
           <button
             type="button"
@@ -123,7 +123,7 @@ export function TestSuitePage({ task, onBack }: TestSuitePageProps) {
           <h2 className="text-xl font-bold text-white">
             Automated Test Suite &mdash; {task.task_id}
           </h2>
-          <p className="text-xs text-slate-400">{task.title}</p>
+          <p className="text-xs text-zinc-400">{task.title}</p>
         </div>
 
         <div className="flex items-center gap-3">
@@ -153,14 +153,14 @@ export function TestSuitePage({ task, onBack }: TestSuitePageProps) {
       )}
 
       {isLoading ? (
-        <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-10 text-center text-sm text-slate-400">
+        <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-10 text-center text-sm text-zinc-400">
           Loading test suite results...
         </div>
       ) : !suite ? (
-        <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/30 p-10 text-center text-sm text-slate-400">
+        <div className="rounded-xl border border-dashed border-zinc-800 bg-zinc-900/30 p-10 text-center text-sm text-zinc-400">
           No test suite generated yet. Generate and validate a Reference
           Implementation first, then click{' '}
-          <strong className="text-slate-200">Generate Test Suite</strong>.
+          <strong className="text-zinc-200">Generate Test Suite</strong>.
         </div>
       ) : (
         <div className="space-y-6">
@@ -174,13 +174,13 @@ export function TestSuitePage({ task, onBack }: TestSuitePageProps) {
           )}
 
           {/* Dual-worktree & Mutation summary */}
-          <section className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-4">
+          <section className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 className="text-sm font-semibold text-white">
                   Dual-Worktree &amp; Mutation Verification ({suite.framework})
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-zinc-400">
                   Tests are verified independently against both the reference
                   and original commits, plus controlled mutants.
                 </p>
@@ -228,8 +228,8 @@ export function TestSuitePage({ task, onBack }: TestSuitePageProps) {
                 label="Orig Regression"
                 passed={suite.original_regression_passed}
               />
-              <div className="rounded-lg border border-slate-800 bg-slate-950/70 p-3">
-                <div className="text-xs text-slate-400">Mutation Score</div>
+              <div className="rounded-lg border border-zinc-800 bg-zinc-950/70 p-3">
+                <div className="text-xs text-zinc-400">Mutation Score</div>
                 <div className="mt-1 text-sm font-semibold text-indigo-300">
                   {Math.round(suite.mutation_score * 100)}% (
                   {suite.mutations_killed}/{suite.mutations_total})
@@ -240,7 +240,7 @@ export function TestSuitePage({ task, onBack }: TestSuitePageProps) {
 
           {/* Functional & Regression Test Cases */}
           <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-3">
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-white">
                   A. Functional Tests ({suite.functional_test_cases.length})
@@ -253,31 +253,31 @@ export function TestSuitePage({ task, onBack }: TestSuitePageProps) {
                 {suite.functional_test_cases.map((tc, i) => (
                   <li
                     key={i}
-                    className="rounded-lg border border-slate-800 bg-slate-950/70 p-2.5"
+                    className="rounded-lg border border-zinc-800 bg-zinc-950/70 p-2.5"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono font-semibold text-slate-200">
+                      <span className="font-mono font-semibold text-zinc-200">
                         {tc.name}
                       </span>
-                      <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300">
+                      <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] text-zinc-300">
                         {tc.category}
                       </span>
                     </div>
-                    <p className="mt-1 text-slate-400">{tc.description}</p>
+                    <p className="mt-1 text-zinc-400">{tc.description}</p>
                   </li>
                 ))}
               </ul>
-              <details className="rounded border border-slate-800 bg-slate-950 p-2 text-xs">
-                <summary className="cursor-pointer font-medium text-slate-200">
+              <details className="rounded border border-zinc-800 bg-zinc-950 p-2 text-xs">
+                <summary className="cursor-pointer font-medium text-zinc-200">
                   View Functional Test Code
                 </summary>
-                <pre className="mt-2 max-h-64 overflow-auto font-mono text-[11px] text-slate-200">
+                <pre className="mt-2 max-h-64 overflow-auto font-mono text-[11px] text-zinc-200">
                   {suite.functional_test_code}
                 </pre>
               </details>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-3">
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-white">
                   B. Regression Tests ({suite.regression_test_cases.length})
@@ -290,25 +290,25 @@ export function TestSuitePage({ task, onBack }: TestSuitePageProps) {
                 {suite.regression_test_cases.map((tc, i) => (
                   <li
                     key={i}
-                    className="rounded-lg border border-slate-800 bg-slate-950/70 p-2.5"
+                    className="rounded-lg border border-zinc-800 bg-zinc-950/70 p-2.5"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono font-semibold text-slate-200">
+                      <span className="font-mono font-semibold text-zinc-200">
                         {tc.name}
                       </span>
-                      <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300">
+                      <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] text-zinc-300">
                         {tc.category}
                       </span>
                     </div>
-                    <p className="mt-1 text-slate-400">{tc.description}</p>
+                    <p className="mt-1 text-zinc-400">{tc.description}</p>
                   </li>
                 ))}
               </ul>
-              <details className="rounded border border-slate-800 bg-slate-950 p-2 text-xs">
-                <summary className="cursor-pointer font-medium text-slate-200">
+              <details className="rounded border border-zinc-800 bg-zinc-950 p-2 text-xs">
+                <summary className="cursor-pointer font-medium text-zinc-200">
                   View Regression Test Code
                 </summary>
-                <pre className="mt-2 max-h-64 overflow-auto font-mono text-[11px] text-slate-200">
+                <pre className="mt-2 max-h-64 overflow-auto font-mono text-[11px] text-zinc-200">
                   {suite.regression_test_code}
                 </pre>
               </details>
@@ -317,7 +317,7 @@ export function TestSuitePage({ task, onBack }: TestSuitePageProps) {
 
           {/* Mutation Testing Results */}
           {suite.mutation_results.length > 0 && (
-            <section className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-3">
+            <section className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-3">
               <h3 className="text-sm font-semibold text-white">
                 Mutation Testing Breakdown
               </h3>
@@ -325,14 +325,14 @@ export function TestSuitePage({ task, onBack }: TestSuitePageProps) {
                 {suite.mutation_results.map((mut, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-zinc-800 bg-zinc-950/70 px-3 py-2"
                   >
                     <div>
                       <span className="font-mono text-indigo-300">
                         {mut.file}
                       </span>
-                      <span className="mx-2 text-slate-600">&middot;</span>
-                      <span className="text-slate-300">{mut.description}</span>
+                      <span className="mx-2 text-zinc-600">&middot;</span>
+                      <span className="text-zinc-300">{mut.description}</span>
                     </div>
                     <span
                       className={`rounded-full border px-2 py-0.5 font-medium ${

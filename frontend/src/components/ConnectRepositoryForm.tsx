@@ -34,13 +34,13 @@ export function ConnectRepositoryForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-xl border border-slate-800 bg-slate-900/70 p-6 shadow-lg space-y-4"
+      className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-6 shadow-lg space-y-4"
     >
       <div>
         <h2 className="text-lg font-semibold text-white">
           Connect Public GitHub Repository
         </h2>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm text-zinc-400">
           Enter a public HTTPS GitHub repository URL to clone it into the
           RepoGuard AI workspace and record its baseline commit.
         </p>
@@ -58,7 +58,7 @@ export function ConnectRepositoryForm({
           placeholder="https://github.com/owner/repository"
           disabled={isSubmitting}
           aria-label="GitHub repository URL"
-          className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 disabled:opacity-60"
+          className="flex-1 rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 disabled:opacity-60"
         />
         <button
           type="submit"

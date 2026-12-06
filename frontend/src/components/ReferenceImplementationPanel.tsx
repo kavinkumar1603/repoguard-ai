@@ -85,13 +85,13 @@ export function ReferenceImplementationPanel({
   }
 
   return (
-    <div className="mt-4 rounded-lg border border-indigo-500/30 bg-slate-950/80 p-4 space-y-3">
+    <div className="mt-4 rounded-lg border border-indigo-500/30 bg-zinc-950/80 p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h4 className="text-sm font-semibold text-indigo-200">
             Reference Implementation
           </h4>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-zinc-400">
             Generated in an isolated Git worktree, tested, and validated before
             human approval.
           </p>
@@ -121,11 +121,11 @@ export function ReferenceImplementationPanel({
       )}
 
       {isLoading ? (
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-zinc-400">
           Checking reference implementation...
         </p>
       ) : !refImpl ? (
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-zinc-400">
           No reference implementation generated yet.
         </p>
       ) : (
@@ -185,10 +185,10 @@ export function ReferenceImplementationPanel({
           )}
 
           {refImpl.implementation_summary && (
-            <p className="text-slate-300">{refImpl.implementation_summary}</p>
+            <p className="text-zinc-300">{refImpl.implementation_summary}</p>
           )}
 
-          <div className="flex flex-wrap gap-4 font-mono text-slate-400">
+          <div className="flex flex-wrap gap-4 font-mono text-zinc-400">
             <span>
               Start Commit: {refImpl.starting_commit_hash.slice(0, 12)}
             </span>
@@ -201,11 +201,11 @@ export function ReferenceImplementationPanel({
 
           {refImpl.changed_files.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
-              <span className="text-slate-400">Changed files:</span>
+              <span className="text-zinc-400">Changed files:</span>
               {refImpl.changed_files.map((f) => (
                 <code
                   key={f}
-                  className="rounded border border-slate-800 bg-slate-900 px-2 py-0.5 text-indigo-300"
+                  className="rounded border border-zinc-800 bg-zinc-900 px-2 py-0.5 text-indigo-300"
                 >
                   {f}
                 </code>
@@ -214,22 +214,22 @@ export function ReferenceImplementationPanel({
           )}
 
           {refImpl.patch_content && (
-            <details className="rounded border border-slate-800 bg-slate-900/80 p-2">
-              <summary className="cursor-pointer font-medium text-slate-200">
+            <details className="rounded border border-zinc-800 bg-zinc-900/80 p-2">
+              <summary className="cursor-pointer font-medium text-zinc-200">
                 Inspect Unified Git Patch
               </summary>
-              <pre className="mt-2 max-h-72 overflow-auto rounded bg-slate-950 p-3 font-mono text-[11px] text-slate-200">
+              <pre className="mt-2 max-h-72 overflow-auto rounded bg-zinc-950 p-3 font-mono text-[11px] text-zinc-200">
                 {refImpl.patch_content}
               </pre>
             </details>
           )}
 
           {refImpl.test_output && (
-            <details className="rounded border border-slate-800 bg-slate-900/80 p-2">
-              <summary className="cursor-pointer font-medium text-slate-200">
+            <details className="rounded border border-zinc-800 bg-zinc-900/80 p-2">
+              <summary className="cursor-pointer font-medium text-zinc-200">
                 Original Test Output
               </summary>
-              <pre className="mt-2 max-h-48 overflow-auto rounded bg-slate-950 p-3 font-mono text-[11px] text-slate-300">
+              <pre className="mt-2 max-h-48 overflow-auto rounded bg-zinc-950 p-3 font-mono text-[11px] text-zinc-300">
                 {refImpl.test_output}
               </pre>
             </details>

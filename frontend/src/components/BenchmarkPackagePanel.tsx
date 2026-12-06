@@ -63,13 +63,13 @@ export function BenchmarkPackagePanel({ taskDbId }: BenchmarkPackagePanelProps) 
   }
 
   return (
-    <div className="mt-3 rounded-lg border border-slate-800 bg-slate-950/80 p-4 space-y-2.5 text-xs">
+    <div className="mt-3 rounded-lg border border-zinc-800 bg-zinc-950/80 p-4 space-y-2.5 text-xs">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h4 className="text-sm font-semibold text-slate-100">
+          <h4 className="text-sm font-semibold text-zinc-100">
             Benchmark Task Package
           </h4>
-          <p className="text-slate-400">
+          <p className="text-zinc-400">
             Reproducible ZIP archive separating{' '}
             <code className="text-indigo-300">agent_visible/</code> from{' '}
             <code className="text-amber-300">evaluation_hidden/</code>.
@@ -111,15 +111,15 @@ export function BenchmarkPackagePanel({ taskDbId }: BenchmarkPackagePanelProps) 
       )}
 
       {isLoading ? (
-        <p className="text-slate-400">Checking exported package...</p>
+        <p className="text-zinc-400">Checking exported package...</p>
       ) : !pkg ? (
-        <p className="text-slate-400">
+        <p className="text-zinc-400">
           Approve both the Reference Implementation and Automated Test Suite to
           export a reproducible benchmark package.
         </p>
       ) : (
         <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-3 font-mono text-slate-300">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-zinc-300">
             <span>Code: {pkg.package_code}</span>
             <span>SHA-256: {pkg.archive_sha256.slice(0, 16)}...</span>
             <span
@@ -141,11 +141,11 @@ export function BenchmarkPackagePanel({ taskDbId }: BenchmarkPackagePanelProps) 
             </span>
           </div>
 
-          <details className="rounded border border-slate-800 bg-slate-900 p-2">
-            <summary className="cursor-pointer font-medium text-slate-200">
+          <details className="rounded border border-zinc-800 bg-zinc-900 p-2">
+            <summary className="cursor-pointer font-medium text-zinc-200">
               Package Validation Report
             </summary>
-            <pre className="mt-2 max-h-56 overflow-auto font-mono text-[11px] text-slate-300">
+            <pre className="mt-2 max-h-56 overflow-auto font-mono text-[11px] text-zinc-300">
               {JSON.stringify(pkg.validation_report, null, 2)}
             </pre>
           </details>

@@ -20,12 +20,12 @@ function RunSelector({
   onSelect: (id: number) => void
 }) {
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
-      <span className="font-semibold text-slate-200">Select Agent Run:</span>
+    <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <span className="font-semibold text-zinc-200">Select Agent Run:</span>
       <select
         value={selectedRunId ?? ''}
         onChange={(e) => onSelect(Number(e.target.value))}
-        className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-slate-100"
+        className="rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-1.5 text-zinc-100"
       >
         {runs.map((r) => (
           <option key={r.id} value={r.id}>
@@ -49,11 +49,11 @@ export function ReferenceReviewPage({ task }: { task: FeatureTask | null }) {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+      <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5">
         <h2 className="text-xl font-bold text-white">
           Reference Implementation Review &mdash; {task.task_id}
         </h2>
-        <p className="text-xs text-slate-400">{task.title}</p>
+        <p className="text-xs text-zinc-400">{task.title}</p>
       </div>
       {task.status !== 'approved' ? (
         <EmptyState
@@ -79,11 +79,11 @@ export function PackageExportPage({ task }: { task: FeatureTask | null }) {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+      <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5">
         <h2 className="text-xl font-bold text-white">
           Benchmark Package Export &mdash; {task.task_id}
         </h2>
-        <p className="text-xs text-slate-400">{task.title}</p>
+        <p className="text-xs text-zinc-400">{task.title}</p>
       </div>
       <BenchmarkPackagePanel taskDbId={task.id} />
     </div>
@@ -148,11 +148,11 @@ export function SecurityAnalysisPage({ task }: { task: FeatureTask | null }) {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+      <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5">
         <h2 className="text-xl font-bold text-white">
           Security &amp; Code Quality Analysis &mdash; {task.task_id}
         </h2>
-        <p className="text-xs text-slate-400">{task.title}</p>
+        <p className="text-xs text-zinc-400">{task.title}</p>
       </div>
       <RunSelector
         runs={runs}
@@ -226,11 +226,11 @@ export function EvaluationReportsPage({ task }: { task: FeatureTask | null }) {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+      <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5">
         <h2 className="text-xl font-bold text-white">
           Evaluation Reports &mdash; {task.task_id}
         </h2>
-        <p className="text-xs text-slate-400">{task.title}</p>
+        <p className="text-xs text-zinc-400">{task.title}</p>
       </div>
       <RunSelector
         runs={runs}

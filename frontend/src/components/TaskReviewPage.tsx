@@ -120,7 +120,7 @@ export function TaskReviewPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-zinc-800 bg-zinc-900/70 p-5">
         <div className="space-y-1">
           <button
             type="button"
@@ -132,7 +132,7 @@ export function TaskReviewPage({
           <h2 className="text-xl font-bold text-white">
             AI Feature Tasks &mdash; {repository.owner} / {repository.name}
           </h2>
-          <p className="text-xs text-slate-400 font-mono">
+          <p className="text-xs text-zinc-400 font-mono">
             Commit: {repository.latest_commit_hash?.slice(0, 12) || 'N/A'}
           </p>
         </div>
@@ -140,13 +140,13 @@ export function TaskReviewPage({
 
       <form
         onSubmit={handleGenerate}
-        className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-4"
+        className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-4"
       >
         <div>
           <h3 className="text-sm font-semibold text-white">
             Generate Feature-Development Tasks (Google Gemini)
           </h3>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-zinc-400">
             Proposes realistic, testable tasks from the structured repository
             analysis and validates them against existing endpoints and files.
           </p>
@@ -159,14 +159,14 @@ export function TaskReviewPage({
             onChange={(e) => setFocusArea(e.target.value)}
             placeholder="Optional focus area (e.g. validation, pagination, rate limiting)"
             disabled={isGenerating}
-            className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+            className="flex-1 rounded-lg border border-zinc-700 bg-zinc-950 px-3.5 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:border-indigo-500 focus:outline-none"
           />
           <select
             value={maxTasks}
             onChange={(e) => setMaxTasks(Number(e.target.value))}
             disabled={isGenerating}
             aria-label="Number of tasks"
-            className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
+            className="rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-indigo-500 focus:outline-none"
           >
             {[1, 2, 3, 4, 5].map((n) => (
               <option key={n} value={n}>
@@ -230,11 +230,11 @@ export function TaskReviewPage({
       )}
 
       {isLoading ? (
-        <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-8 text-center text-sm text-slate-400">
+        <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-8 text-center text-sm text-zinc-400">
           Loading generated tasks...
         </div>
       ) : tasks.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/30 p-8 text-center text-sm text-slate-400">
+        <div className="rounded-xl border border-dashed border-zinc-800 bg-zinc-900/30 p-8 text-center text-sm text-zinc-400">
           No tasks generated yet. Click <strong>Generate Tasks</strong> above to
           create feature-development tasks.
         </div>
@@ -243,12 +243,12 @@ export function TaskReviewPage({
           {tasks.map((task) => (
             <article
               key={task.id}
-              className="rounded-xl border border-slate-800 bg-slate-900/70 p-6 shadow-md space-y-4"
+              className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-6 shadow-md space-y-4"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-xs text-slate-300">
+                    <span className="rounded bg-zinc-800 px-2 py-0.5 font-mono text-xs text-zinc-300">
                       {task.task_id}
                     </span>
                     <span
@@ -261,7 +261,7 @@ export function TaskReviewPage({
                   <h3 className="text-lg font-semibold text-white">
                     {task.title}
                   </h3>
-                  <p className="text-xs font-mono text-slate-400">
+                  <p className="text-xs font-mono text-zinc-400">
                     Base Commit: {task.starting_commit_hash.slice(0, 12)}
                   </p>
                 </div>
@@ -271,7 +271,7 @@ export function TaskReviewPage({
                     <button
                       type="button"
                       onClick={() => onSelectForDetails(task)}
-                      className="rounded-md border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-indigo-500"
+                      className="rounded-md border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-indigo-500"
                     >
                       Details
                     </button>
@@ -299,21 +299,21 @@ export function TaskReviewPage({
                 </div>
               </div>
 
-              <p className="text-sm text-slate-300">{task.description}</p>
+              <p className="text-sm text-zinc-300">{task.description}</p>
 
-              <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-3 text-xs">
-                <span className="font-semibold text-slate-200">
+              <div className="rounded-lg border border-zinc-800 bg-zinc-950/60 p-3 text-xs">
+                <span className="font-semibold text-zinc-200">
                   Expected Behavior:{' '}
                 </span>
-                <span className="text-slate-300">{task.expected_behavior}</span>
+                <span className="text-zinc-300">{task.expected_behavior}</span>
               </div>
 
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2 text-xs">
                 <div className="space-y-1.5">
-                  <h4 className="font-semibold text-slate-200">
+                  <h4 className="font-semibold text-zinc-200">
                     Functional Requirements
                   </h4>
-                  <ul className="list-disc pl-4 space-y-1 text-slate-300">
+                  <ul className="list-disc pl-4 space-y-1 text-zinc-300">
                     {task.functional_requirements.map((item, i) => (
                       <li key={i}>{item}</li>
                     ))}
@@ -321,10 +321,10 @@ export function TaskReviewPage({
                 </div>
 
                 <div className="space-y-1.5">
-                  <h4 className="font-semibold text-slate-200">
+                  <h4 className="font-semibold text-zinc-200">
                     Acceptance Criteria
                   </h4>
-                  <ul className="list-disc pl-4 space-y-1 text-slate-300">
+                  <ul className="list-disc pl-4 space-y-1 text-zinc-300">
                     {task.acceptance_criteria.map((item, i) => (
                       <li key={i}>{item}</li>
                     ))}
@@ -332,8 +332,8 @@ export function TaskReviewPage({
                 </div>
 
                 <div className="space-y-1.5">
-                  <h4 className="font-semibold text-slate-200">Edge Cases</h4>
-                  <ul className="list-disc pl-4 space-y-1 text-slate-300">
+                  <h4 className="font-semibold text-zinc-200">Edge Cases</h4>
+                  <ul className="list-disc pl-4 space-y-1 text-zinc-300">
                     {task.edge_cases.map((item, i) => (
                       <li key={i}>{item}</li>
                     ))}
@@ -341,10 +341,10 @@ export function TaskReviewPage({
                 </div>
 
                 <div className="space-y-1.5">
-                  <h4 className="font-semibold text-slate-200">
+                  <h4 className="font-semibold text-zinc-200">
                     Technical Constraints
                   </h4>
-                  <ul className="list-disc pl-4 space-y-1 text-slate-300">
+                  <ul className="list-disc pl-4 space-y-1 text-zinc-300">
                     {task.technical_constraints.map((item, i) => (
                       <li key={i}>{item}</li>
                     ))}
@@ -352,14 +352,14 @@ export function TaskReviewPage({
                 </div>
 
                 <div className="space-y-1.5">
-                  <h4 className="font-semibold text-slate-200">
+                  <h4 className="font-semibold text-zinc-200">
                     Relevant Files &amp; Modules
                   </h4>
                   <div className="flex flex-wrap gap-1.5">
                     {task.relevant_files.map((file, i) => (
                       <code
                         key={i}
-                        className="rounded border border-slate-800 bg-slate-950 px-2 py-0.5 text-indigo-300"
+                        className="rounded border border-zinc-800 bg-zinc-950 px-2 py-0.5 text-indigo-300"
                       >
                         {file}
                       </code>
@@ -368,10 +368,10 @@ export function TaskReviewPage({
                 </div>
 
                 <div className="space-y-1.5">
-                  <h4 className="font-semibold text-slate-200">
+                  <h4 className="font-semibold text-zinc-200">
                     Must Remain Unchanged
                   </h4>
-                  <ul className="list-disc pl-4 space-y-1 text-slate-300">
+                  <ul className="list-disc pl-4 space-y-1 text-zinc-300">
                     {task.unchanged_functionality.map((item, i) => (
                       <li key={i}>{item}</li>
                     ))}

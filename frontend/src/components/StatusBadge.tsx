@@ -3,33 +3,83 @@ interface StatusBadgeProps {
   status: string
 }
 
-const STATUS_STYLES: Record<string, string> = {
-  cloned: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  completed: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  approved: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  passed: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  ready_for_evaluation: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  cloning: 'bg-sky-500/15 text-sky-300 border-sky-500/30 animate-pulse',
-  analyzing: 'bg-sky-500/15 text-sky-300 border-sky-500/30 animate-pulse',
-  running: 'bg-sky-500/15 text-sky-300 border-sky-500/30 animate-pulse',
-  pending: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-  pending_review: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-  not_started: 'bg-slate-700/40 text-slate-300 border-slate-600/40',
-  failed: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
-  invalid_patch: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
-  timeout: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
-  rejected: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+const STATUS_STYLES: Record<string, { pill: string; dot: string }> = {
+  cloned: {
+    pill: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25',
+    dot: 'bg-emerald-400',
+  },
+  completed: {
+    pill: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25',
+    dot: 'bg-emerald-400',
+  },
+  approved: {
+    pill: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25',
+    dot: 'bg-emerald-400',
+  },
+  passed: {
+    pill: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25',
+    dot: 'bg-emerald-400',
+  },
+  ready_for_evaluation: {
+    pill: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25',
+    dot: 'bg-emerald-400',
+  },
+  cloning: {
+    pill: 'bg-sky-500/10 text-sky-300 border-sky-500/25',
+    dot: 'bg-sky-400 animate-pulse',
+  },
+  analyzing: {
+    pill: 'bg-sky-500/10 text-sky-300 border-sky-500/25',
+    dot: 'bg-sky-400 animate-pulse',
+  },
+  running: {
+    pill: 'bg-sky-500/10 text-sky-300 border-sky-500/25',
+    dot: 'bg-sky-400 animate-pulse',
+  },
+  pending: {
+    pill: 'bg-amber-500/10 text-amber-300 border-amber-500/25',
+    dot: 'bg-amber-400',
+  },
+  pending_review: {
+    pill: 'bg-amber-500/10 text-amber-300 border-amber-500/25',
+    dot: 'bg-amber-400',
+  },
+  not_started: {
+    pill: 'bg-zinc-800/70 text-zinc-300 border-zinc-700/70',
+    dot: 'bg-zinc-500',
+  },
+  failed: {
+    pill: 'bg-rose-500/10 text-rose-300 border-rose-500/25',
+    dot: 'bg-rose-400',
+  },
+  invalid_patch: {
+    pill: 'bg-rose-500/10 text-rose-300 border-rose-500/25',
+    dot: 'bg-rose-400',
+  },
+  timeout: {
+    pill: 'bg-rose-500/10 text-rose-300 border-rose-500/25',
+    dot: 'bg-rose-400',
+  },
+  rejected: {
+    pill: 'bg-rose-500/10 text-rose-300 border-rose-500/25',
+    dot: 'bg-rose-400',
+  },
+}
+
+const DEFAULT_STYLE = {
+  pill: 'bg-zinc-800/70 text-zinc-300 border-zinc-700/70',
+  dot: 'bg-zinc-400',
 }
 
 export function StatusBadge({ label, status }: StatusBadgeProps) {
-  const style =
-    STATUS_STYLES[status] || 'bg-slate-700/40 text-slate-300 border-slate-600/40'
+  const style = STATUS_STYLES[status] || DEFAULT_STYLE
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${style}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${style.pill}`}
     >
-      <span className="text-slate-400">{label}:</span>
+      <span className={`h-1.5 w-1.5 rounded-full ${style.dot}`} />
+      <span className="text-zinc-400">{label}:</span>
       <span className="capitalize">{status.replace(/_/g, ' ')}</span>
     </span>
   )

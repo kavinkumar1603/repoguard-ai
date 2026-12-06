@@ -103,7 +103,7 @@ export function ScoreReportPanel({
     : []
 
   return (
-    <div className="mt-3 rounded-lg border border-emerald-500/30 bg-slate-950/80 p-3 space-y-2.5 text-xs">
+    <div className="mt-3 rounded-lg border border-emerald-500/30 bg-zinc-950/80 p-3 space-y-2.5 text-xs">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-semibold text-emerald-200">
           Objective Evaluation Score
@@ -132,20 +132,20 @@ export function ScoreReportPanel({
       )}
 
       {isLoading ? (
-        <p className="text-slate-400">Checking evaluation score...</p>
+        <p className="text-zinc-400">Checking evaluation score...</p>
       ) : !score ? (
-        <p className="text-slate-400">
+        <p className="text-zinc-400">
           Run Docker Execution and Security Scan first, then click{' '}
           <strong>Calculate Score</strong>.
         </p>
       ) : (
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-slate-800 bg-slate-900 p-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-zinc-800 bg-zinc-900 p-3">
             <div>
-              <div className="text-slate-400">Total Score</div>
+              <div className="text-zinc-400">Total Score</div>
               <div className="text-2xl font-bold text-white">
                 {score.total_score}{' '}
-                <span className="text-sm font-normal text-slate-400">/ 100</span>
+                <span className="text-sm font-normal text-zinc-400">/ 100</span>
               </div>
             </div>
 
@@ -167,15 +167,15 @@ export function ScoreReportPanel({
             {dimensions.map((d) => (
               <div
                 key={d.key}
-                className="rounded border border-slate-800 bg-slate-900 p-2.5 space-y-1"
+                className="rounded border border-zinc-800 bg-zinc-900 p-2.5 space-y-1"
               >
                 <div className="flex items-center justify-between font-semibold">
-                  <span className="text-slate-200">{d.label}</span>
+                  <span className="text-zinc-200">{d.label}</span>
                   <span className="font-mono text-indigo-300">
                     {d.val} / {d.max}
                   </span>
                 </div>
-                <p className="text-slate-400">{d.explanation}</p>
+                <p className="text-zinc-400">{d.explanation}</p>
               </div>
             ))}
           </div>

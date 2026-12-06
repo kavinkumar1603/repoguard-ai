@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { type DashboardOverview, fetchDashboardOverview } from '../../api/dashboard'
 import { ApiError } from '../../api/repositories'
-import type { PageId } from '../SidebarNav'
+import type { PageId } from '../../types/navigation'
 import { ErrorAlert, LoadingState, MetricCard } from '../ui/DataState'
 
 interface OverviewDashboardPageProps {
@@ -59,11 +59,11 @@ export function OverviewDashboardPage({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-6">
+      <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-6">
         <h2 className="text-xl font-bold text-white">
           RepoGuard AI &mdash; Benchmark Overview
         </h2>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm text-zinc-400">
           Live pipeline telemetry from PostgreSQL across repository ingestion,
           AST intelligence, task generation, isolated Docker execution, security
           attribution, and deterministic scoring.
@@ -114,7 +114,7 @@ export function OverviewDashboardPage({
       </section>
 
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-3">
+        <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-3">
           <h3 className="text-sm font-semibold text-white">
             Quick Workflow Navigation
           </h3>
@@ -131,7 +131,7 @@ export function OverviewDashboardPage({
                 key={btn.id}
                 type="button"
                 onClick={() => onNavigate(btn.id)}
-                className="rounded-lg border border-slate-700 bg-slate-950/70 px-3 py-2 text-left font-medium text-slate-200 transition hover:border-indigo-500/50 hover:text-indigo-300"
+                className="rounded-lg border border-zinc-700 bg-zinc-950/70 px-3 py-2 text-left font-medium text-zinc-200 transition hover:border-indigo-500/50 hover:text-indigo-300"
               >
                 {btn.label} &rarr;
               </button>
@@ -139,12 +139,12 @@ export function OverviewDashboardPage({
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-3">
+        <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-3">
           <h3 className="text-sm font-semibold text-white">
             Recent Evaluation Scores
           </h3>
           {overview.recent_scores.length === 0 ? (
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-zinc-400">
               No evaluation scores recorded yet. Run an agent, execute its tests
               in Docker, run security analysis, and calculate a score.
             </p>
@@ -153,9 +153,9 @@ export function OverviewDashboardPage({
               {overview.recent_scores.map((s) => (
                 <div
                   key={s.id}
-                  className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2"
+                  className="flex items-center justify-between rounded-lg border border-zinc-800 bg-zinc-950/70 px-3 py-2"
                 >
-                  <span className="font-mono text-slate-300">
+                  <span className="font-mono text-zinc-300">
                     Run #{s.agent_run_id} (Task #{s.task_id})
                   </span>
                   <div className="flex items-center gap-2">

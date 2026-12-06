@@ -11,7 +11,7 @@ interface SecurityReportPanelProps {
 
 const ATTRIBUTION_STYLES: Record<string, string> = {
   newly_introduced: 'border-rose-500/30 bg-rose-500/15 text-rose-300',
-  pre_existing: 'border-slate-600/40 bg-slate-800 text-slate-300',
+  pre_existing: 'border-zinc-600/40 bg-zinc-800 text-zinc-300',
   inconclusive: 'border-amber-500/30 bg-amber-500/15 text-amber-300',
 }
 
@@ -68,9 +68,9 @@ export function SecurityReportPanel({
   }
 
   return (
-    <div className="mt-3 rounded-lg border border-slate-800 bg-slate-950/70 p-3 space-y-2.5 text-xs">
+    <div className="mt-3 rounded-lg border border-zinc-800 bg-zinc-950/70 p-3 space-y-2.5 text-xs">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-semibold text-slate-200">
+        <span className="font-semibold text-zinc-200">
           Security &amp; Code Quality Analysis
         </span>
         <button
@@ -97,28 +97,28 @@ export function SecurityReportPanel({
       )}
 
       {isLoading ? (
-        <p className="text-slate-400">Checking security report...</p>
+        <p className="text-zinc-400">Checking security report...</p>
       ) : !report ? (
-        <p className="text-slate-400">
+        <p className="text-zinc-400">
           No security &amp; quality scan run yet.
         </p>
       ) : (
         <div className="space-y-2.5">
           <div className="grid grid-cols-3 gap-2">
-            <div className="rounded border border-slate-800 bg-slate-900 p-2">
-              <div className="text-slate-400">Newly Introduced</div>
+            <div className="rounded border border-zinc-800 bg-zinc-900 p-2">
+              <div className="text-zinc-400">Newly Introduced</div>
               <div className="font-mono text-sm font-semibold text-rose-300">
                 {report.newly_introduced_count}
               </div>
             </div>
-            <div className="rounded border border-slate-800 bg-slate-900 p-2">
-              <div className="text-slate-400">Pre-Existing</div>
-              <div className="font-mono text-sm font-semibold text-slate-300">
+            <div className="rounded border border-zinc-800 bg-zinc-900 p-2">
+              <div className="text-zinc-400">Pre-Existing</div>
+              <div className="font-mono text-sm font-semibold text-zinc-300">
                 {report.pre_existing_count}
               </div>
             </div>
-            <div className="rounded border border-slate-800 bg-slate-900 p-2">
-              <div className="text-slate-400">Inconclusive</div>
+            <div className="rounded border border-zinc-800 bg-zinc-900 p-2">
+              <div className="text-zinc-400">Inconclusive</div>
               <div className="font-mono text-sm font-semibold text-amber-300">
                 {report.inconclusive_count}
               </div>
@@ -131,13 +131,13 @@ export function SecurityReportPanel({
             inconclusive={report.inconclusive_count}
           />
 
-          <div className="text-slate-400">
-            Tools: <span className="font-mono text-slate-200">{report.tools_used.join(', ')}</span>
+          <div className="text-zinc-400">
+            Tools: <span className="font-mono text-zinc-200">{report.tools_used.join(', ')}</span>
           </div>
 
           {(report.added_dependencies.length > 0 ||
             report.removed_dependencies.length > 0) && (
-            <div className="rounded border border-slate-800 bg-slate-900 p-2 space-y-1">
+            <div className="rounded border border-zinc-800 bg-zinc-900 p-2 space-y-1">
               {report.added_dependencies.length > 0 && (
                 <div className="text-amber-300">
                   Added dependencies:{' '}
@@ -147,7 +147,7 @@ export function SecurityReportPanel({
                 </div>
               )}
               {report.removed_dependencies.length > 0 && (
-                <div className="text-slate-300">
+                <div className="text-zinc-300">
                   Removed dependencies:{' '}
                   {report.removed_dependencies
                     .map((d) => `${d.package}@${d.version}`)
@@ -165,15 +165,15 @@ export function SecurityReportPanel({
           )}
 
           {report.findings.length > 0 ? (
-            <details className="rounded border border-slate-800 bg-slate-900 p-2">
-              <summary className="cursor-pointer font-medium text-slate-200">
+            <details className="rounded border border-zinc-800 bg-zinc-900 p-2">
+              <summary className="cursor-pointer font-medium text-zinc-200">
                 View Findings ({report.findings.length})
               </summary>
               <div className="mt-2 max-h-60 overflow-auto space-y-2">
                 {report.findings.map((f, idx) => (
                   <div
                     key={idx}
-                    className="rounded border border-slate-800 bg-slate-950 p-2 space-y-1"
+                    className="rounded border border-zinc-800 bg-zinc-950 p-2 space-y-1"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-mono text-indigo-300">
@@ -185,7 +185,7 @@ export function SecurityReportPanel({
                         {f.attribution.replace(/_/g, ' ')}
                       </span>
                     </div>
-                    <p className="text-slate-300">{f.message}</p>
+                    <p className="text-zinc-300">{f.message}</p>
                   </div>
                 ))}
               </div>
@@ -197,7 +197,7 @@ export function SecurityReportPanel({
             </p>
           )}
 
-          <p className="text-[11px] italic text-slate-400">
+          <p className="text-[11px] italic text-zinc-400">
             {report.disclaimer}
           </p>
         </div>

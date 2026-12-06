@@ -15,12 +15,12 @@ export function HorizontalBarChart({ items }: { items: BarItem[] }) {
         return (
           <div key={item.label} className="space-y-1 text-xs">
             <div className="flex items-center justify-between">
-              <span className="text-slate-300">{item.label}</span>
-              <span className="font-mono text-slate-200">
+              <span className="text-zinc-300">{item.label}</span>
+              <span className="font-mono text-zinc-200">
                 {item.value} / {item.max} ({pct}%)
               </span>
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-800">
               <div
                 className={`h-full rounded-full transition-all ${item.colorClass || 'bg-indigo-500'}`}
                 style={{ width: `${pct}%` }}
@@ -45,7 +45,7 @@ export function TestResultsBar({
   const total = passed + failed + errors
   if (total === 0) {
     return (
-      <div className="text-xs text-slate-400">
+      <div className="text-xs text-zinc-400">
         No individual test counts reported.
       </div>
     )
@@ -57,7 +57,7 @@ export function TestResultsBar({
 
   return (
     <div className="space-y-1.5 text-xs">
-      <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+      <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-zinc-800">
         {pPct > 0 && (
           <div className="bg-emerald-500" style={{ width: `${pPct}%` }} />
         )}
@@ -101,12 +101,12 @@ export function SecurityBreakdownBar({
 
   return (
     <div className="space-y-1.5 text-xs">
-      <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+      <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-zinc-800">
         {newPct > 0 && (
           <div className="bg-rose-500" style={{ width: `${newPct}%` }} />
         )}
         {prePct > 0 && (
-          <div className="bg-slate-500" style={{ width: `${prePct}%` }} />
+          <div className="bg-zinc-500" style={{ width: `${prePct}%` }} />
         )}
         {incPct > 0 && (
           <div className="bg-amber-500" style={{ width: `${incPct}%` }} />
@@ -114,7 +114,7 @@ export function SecurityBreakdownBar({
       </div>
       <div className="flex gap-4 font-mono text-[11px]">
         <span className="text-rose-300">New: {newlyIntroduced}</span>
-        <span className="text-slate-300">Pre-existing: {preExisting}</span>
+        <span className="text-zinc-300">Pre-existing: {preExisting}</span>
         <span className="text-amber-300">Inconclusive: {inconclusive}</span>
       </div>
     </div>

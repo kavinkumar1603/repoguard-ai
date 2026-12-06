@@ -92,7 +92,7 @@ export function AgentBenchmarkPage({ task, onBack }: AgentBenchmarkPageProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-zinc-800 bg-zinc-900/70 p-5">
         <div className="space-y-1">
           <button
             type="button"
@@ -104,7 +104,7 @@ export function AgentBenchmarkPage({ task, onBack }: AgentBenchmarkPageProps) {
           <h2 className="text-xl font-bold text-white">
             AI Coding Agent Benchmark &mdash; {task.task_id}
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-zinc-400">
             {task.title} &middot; Base Commit:{' '}
             <span className="font-mono">
               {task.starting_commit_hash.slice(0, 12)}
@@ -115,13 +115,13 @@ export function AgentBenchmarkPage({ task, onBack }: AgentBenchmarkPageProps) {
 
       <form
         onSubmit={handleExecute}
-        className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-4"
+        className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-4"
       >
         <div>
           <h3 className="text-sm font-semibold text-white">
             Configure &amp; Execute Coding Agent
           </h3>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-zinc-400">
             Each agent runs in an isolated Git worktree at the exact starting
             commit with zero access to reference patches or hidden tests.
           </p>
@@ -129,7 +129,7 @@ export function AgentBenchmarkPage({ task, onBack }: AgentBenchmarkPageProps) {
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
           <div>
-            <label className="block text-xs text-slate-400 mb-1">
+            <label className="block text-xs text-zinc-400 mb-1">
               Provider
             </label>
             <select
@@ -141,7 +141,7 @@ export function AgentBenchmarkPage({ task, onBack }: AgentBenchmarkPageProps) {
                 if (match) setModelName(match.default_model)
               }}
               disabled={isRunning}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100"
+              className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-zinc-100"
             >
               {providers.map((p) => (
                 <option key={p.provider} value={p.provider}>
@@ -152,19 +152,19 @@ export function AgentBenchmarkPage({ task, onBack }: AgentBenchmarkPageProps) {
           </div>
 
           <div>
-            <label className="block text-xs text-slate-400 mb-1">Model</label>
+            <label className="block text-xs text-zinc-400 mb-1">Model</label>
             <input
               type="text"
               value={modelName}
               onChange={(e) => setModelName(e.target.value)}
               disabled={isRunning}
               placeholder="gemini-3.5-flash-lite"
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100"
+              className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-zinc-100"
             />
           </div>
 
           <div>
-            <label className="block text-xs text-slate-400 mb-1">
+            <label className="block text-xs text-zinc-400 mb-1">
               Temperature
             </label>
             <input
@@ -175,12 +175,12 @@ export function AgentBenchmarkPage({ task, onBack }: AgentBenchmarkPageProps) {
               value={temperature}
               onChange={(e) => setTemperature(Number(e.target.value))}
               disabled={isRunning}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100"
+              className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-zinc-100"
             />
           </div>
 
           <div>
-            <label className="block text-xs text-slate-400 mb-1">
+            <label className="block text-xs text-zinc-400 mb-1">
               Timeout (s)
             </label>
             <input
@@ -190,7 +190,7 @@ export function AgentBenchmarkPage({ task, onBack }: AgentBenchmarkPageProps) {
               value={timeoutSeconds}
               onChange={(e) => setTimeoutSeconds(Number(e.target.value))}
               disabled={isRunning}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100"
+              className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-zinc-100"
             />
           </div>
         </div>
@@ -216,11 +216,11 @@ export function AgentBenchmarkPage({ task, onBack }: AgentBenchmarkPageProps) {
       )}
 
       {isLoading ? (
-        <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-8 text-center text-sm text-slate-400">
+        <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-8 text-center text-sm text-zinc-400">
           Loading agent evaluation runs...
         </div>
       ) : runs.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/30 p-8 text-center text-sm text-slate-400">
+        <div className="rounded-xl border border-dashed border-zinc-800 bg-zinc-900/30 p-8 text-center text-sm text-zinc-400">
           No coding agent runs recorded yet. Configure a provider above and
           click <strong>Run Benchmark Agent</strong>.
         </div>
@@ -229,17 +229,17 @@ export function AgentBenchmarkPage({ task, onBack }: AgentBenchmarkPageProps) {
           {runs.map((run) => (
             <article
               key={run.id}
-              className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-3 text-xs"
+              className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-3 text-xs"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded bg-slate-800 px-2 py-0.5 font-mono font-semibold text-slate-200">
+                  <span className="rounded bg-zinc-800 px-2 py-0.5 font-mono font-semibold text-zinc-200">
                     {run.provider} / {run.model_name}
                   </span>
                   <StatusBadge label="Status" status={run.status} />
                 </div>
 
-                <div className="flex flex-wrap gap-3 font-mono text-slate-400">
+                <div className="flex flex-wrap gap-3 font-mono text-zinc-400">
                   {run.execution_time_ms !== null && (
                     <span>Time: {run.execution_time_ms} ms</span>
                   )}
@@ -256,10 +256,10 @@ export function AgentBenchmarkPage({ task, onBack }: AgentBenchmarkPageProps) {
               )}
 
               {run.agent_summary && (
-                <p className="text-sm text-slate-300">{run.agent_summary}</p>
+                <p className="text-sm text-zinc-300">{run.agent_summary}</p>
               )}
 
-              <div className="flex flex-wrap gap-4 font-mono text-slate-400">
+              <div className="flex flex-wrap gap-4 font-mono text-zinc-400">
                 <span>Start: {run.starting_commit_hash.slice(0, 12)}</span>
                 {run.agent_commit_hash && (
                   <span>Agent Commit: {run.agent_commit_hash.slice(0, 12)}</span>
@@ -268,11 +268,11 @@ export function AgentBenchmarkPage({ task, onBack }: AgentBenchmarkPageProps) {
 
               {run.modified_files.length > 0 && (
                 <div className="flex flex-wrap gap-1.5">
-                  <span className="text-slate-400">Modified files:</span>
+                  <span className="text-zinc-400">Modified files:</span>
                   {run.modified_files.map((f) => (
                     <code
                       key={f}
-                      className="rounded border border-slate-800 bg-slate-950 px-2 py-0.5 text-indigo-300"
+                      className="rounded border border-zinc-800 bg-zinc-950 px-2 py-0.5 text-indigo-300"
                     >
                       {f}
                     </code>
@@ -281,11 +281,11 @@ export function AgentBenchmarkPage({ task, onBack }: AgentBenchmarkPageProps) {
               )}
 
               {run.agent_patch && (
-                <details className="rounded border border-slate-800 bg-slate-950 p-2">
-                  <summary className="cursor-pointer font-medium text-slate-200">
+                <details className="rounded border border-zinc-800 bg-zinc-950 p-2">
+                  <summary className="cursor-pointer font-medium text-zinc-200">
                     Inspect Agent Unified Patch
                   </summary>
-                  <pre className="mt-2 max-h-64 overflow-auto font-mono text-[11px] text-slate-200">
+                  <pre className="mt-2 max-h-64 overflow-auto font-mono text-[11px] text-zinc-200">
                     {run.agent_patch}
                   </pre>
                 </details>

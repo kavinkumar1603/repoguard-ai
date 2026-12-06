@@ -25,7 +25,7 @@ export function RepositoryList({
 }: RepositoryListProps) {
   if (isLoading) {
     return (
-      <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-8 text-center text-sm text-slate-400">
+      <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-8 text-center text-sm text-zinc-400">
         Loading connected repositories...
       </div>
     )
@@ -33,7 +33,7 @@ export function RepositoryList({
 
   if (repositories.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/30 p-8 text-center text-sm text-slate-400">
+      <div className="rounded-xl border border-dashed border-zinc-800 bg-zinc-900/30 p-8 text-center text-sm text-zinc-400">
         No repositories connected yet. Enter a public GitHub URL above to get
         started.
       </div>
@@ -45,7 +45,7 @@ export function RepositoryList({
       {repositories.map((repo) => (
         <article
           key={repo.id}
-          className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 shadow-md space-y-4"
+          className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 shadow-md space-y-4"
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
@@ -89,7 +89,7 @@ export function RepositoryList({
                 type="button"
                 onClick={() => onDelete(repo.id)}
                 disabled={deletingId === repo.id}
-                className="rounded-md border border-slate-700 px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:border-rose-500/50 hover:bg-rose-500/10 hover:text-rose-300 disabled:opacity-50"
+                className="rounded-md border border-zinc-700 px-2.5 py-1 text-xs font-medium text-zinc-300 transition hover:border-rose-500/50 hover:bg-rose-500/10 hover:text-rose-300 disabled:opacity-50"
               >
                 {deletingId === repo.id ? 'Removing...' : 'Remove'}
               </button>
@@ -97,25 +97,25 @@ export function RepositoryList({
           </div>
 
           <dl className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-3">
-            <div className="rounded-lg bg-slate-950/70 px-3 py-2 border border-slate-800/80">
-              <dt className="text-slate-400">Branch</dt>
-              <dd className="mt-0.5 font-mono text-slate-200">
+            <div className="rounded-lg bg-zinc-950/70 px-3 py-2 border border-zinc-800/80">
+              <dt className="text-zinc-400">Branch</dt>
+              <dd className="mt-0.5 font-mono text-zinc-200">
                 {repo.branch || 'Pending'}
               </dd>
             </div>
-            <div className="rounded-lg bg-slate-950/70 px-3 py-2 border border-slate-800/80">
-              <dt className="text-slate-400">Original Commit</dt>
+            <div className="rounded-lg bg-zinc-950/70 px-3 py-2 border border-zinc-800/80">
+              <dt className="text-zinc-400">Original Commit</dt>
               <dd
-                className="mt-0.5 font-mono text-slate-200"
+                className="mt-0.5 font-mono text-zinc-200"
                 title={repo.original_commit_hash || undefined}
               >
                 {formatHash(repo.original_commit_hash)}
               </dd>
             </div>
-            <div className="rounded-lg bg-slate-950/70 px-3 py-2 border border-slate-800/80">
-              <dt className="text-slate-400">Latest Commit</dt>
+            <div className="rounded-lg bg-zinc-950/70 px-3 py-2 border border-zinc-800/80">
+              <dt className="text-zinc-400">Latest Commit</dt>
               <dd
-                className="mt-0.5 font-mono text-slate-200"
+                className="mt-0.5 font-mono text-zinc-200"
                 title={repo.latest_commit_hash || undefined}
               >
                 {formatHash(repo.latest_commit_hash)}

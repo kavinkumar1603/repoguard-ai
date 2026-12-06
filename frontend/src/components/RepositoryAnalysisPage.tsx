@@ -102,7 +102,7 @@ export function RepositoryAnalysisPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-zinc-800 bg-zinc-900/70 p-5">
         <div className="space-y-1">
           <button
             type="button"
@@ -114,7 +114,7 @@ export function RepositoryAnalysisPage({
           <h2 className="text-xl font-bold text-white">
             {repository.owner} / {repository.name}
           </h2>
-          <p className="text-xs text-slate-400 font-mono">
+          <p className="text-xs text-zinc-400 font-mono">
             Branch: {repository.branch || 'N/A'} &middot; Commit:{' '}
             {repository.latest_commit_hash?.slice(0, 12) || 'N/A'}
           </p>
@@ -159,7 +159,7 @@ export function RepositoryAnalysisPage({
       )}
 
       {isLoading ? (
-        <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-10 text-center text-sm text-slate-400">
+        <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-10 text-center text-sm text-zinc-400">
           Loading analysis results...
         </div>
       ) : isAnalyzing && !report ? (
@@ -167,40 +167,40 @@ export function RepositoryAnalysisPage({
           <p className="text-sm font-medium text-sky-300">
             Analyzing repository structure, AST symbols, endpoints, and tests...
           </p>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-zinc-400">
             This page updates automatically when the report is ready.
           </p>
         </div>
       ) : !report ? (
-        <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/30 p-10 text-center text-sm text-slate-400">
+        <div className="rounded-xl border border-dashed border-zinc-800 bg-zinc-900/30 p-10 text-center text-sm text-zinc-400">
           No analysis has been run for this repository yet. Click{' '}
-          <strong className="text-slate-200">Start Analysis</strong> to inspect
+          <strong className="text-zinc-200">Start Analysis</strong> to inspect
           its architecture.
         </div>
       ) : (
         <div className="space-y-6">
           {/* Summary */}
           <section className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-              <p className="text-xs text-slate-400">Files</p>
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-4">
+              <p className="text-xs text-zinc-400">Files</p>
               <p className="mt-1 text-2xl font-bold text-white">
                 {report.summary.total_files}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-              <p className="text-xs text-slate-400">Directories</p>
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-4">
+              <p className="text-xs text-zinc-400">Directories</p>
               <p className="mt-1 text-2xl font-bold text-white">
                 {report.summary.total_directories}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-              <p className="text-xs text-slate-400">Primary Language</p>
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-4">
+              <p className="text-xs text-zinc-400">Primary Language</p>
               <p className="mt-1 text-lg font-semibold text-white">
                 {report.summary.primary_language || 'N/A'}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-              <p className="text-xs text-slate-400">API Endpoints</p>
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-4">
+              <p className="text-xs text-zinc-400">API Endpoints</p>
               <p className="mt-1 text-2xl font-bold text-white">
                 {report.api_endpoints.length}
               </p>
@@ -209,13 +209,13 @@ export function RepositoryAnalysisPage({
 
           {/* Languages & Frameworks */}
           <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-3">
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-3">
               <h3 className="text-sm font-semibold text-white">Languages</h3>
               <div className="flex flex-wrap gap-2">
                 {Object.entries(report.summary.languages).map(([lang, count]) => (
                   <span
                     key={lang}
-                    className="rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs text-slate-200"
+                    className="rounded-md border border-zinc-700 bg-zinc-950 px-2.5 py-1 text-xs text-zinc-200"
                   >
                     {lang}: <span className="font-mono text-indigo-300">{count}</span>
                   </span>
@@ -223,12 +223,12 @@ export function RepositoryAnalysisPage({
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-3">
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-3">
               <h3 className="text-sm font-semibold text-white">
                 Frameworks &amp; Libraries
               </h3>
               {report.summary.frameworks.length === 0 ? (
-                <p className="text-xs text-slate-400">No frameworks detected.</p>
+                <p className="text-xs text-zinc-400">No frameworks detected.</p>
               ) : (
                 <div className="flex flex-wrap gap-2">
                   {report.summary.frameworks.map((fw) => (
@@ -246,33 +246,33 @@ export function RepositoryAnalysisPage({
 
           {/* Entry Points & Tests */}
           <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-3">
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-3">
               <h3 className="text-sm font-semibold text-white">Entry Points</h3>
               {report.entry_points.length === 0 ? (
-                <p className="text-xs text-slate-400">No entry points detected.</p>
+                <p className="text-xs text-zinc-400">No entry points detected.</p>
               ) : (
                 <ul className="space-y-2 text-xs">
                   {report.entry_points.map((ep) => (
                     <li
                       key={ep.path}
-                      className="rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2"
+                      className="rounded-lg border border-zinc-800 bg-zinc-950/70 px-3 py-2"
                     >
-                      <div className="font-mono text-slate-200">{ep.path}</div>
-                      <div className="text-slate-400">{ep.reason}</div>
+                      <div className="font-mono text-zinc-200">{ep.path}</div>
+                      <div className="text-zinc-400">{ep.reason}</div>
                     </li>
                   ))}
                 </ul>
               )}
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-3">
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-3">
               <h3 className="text-sm font-semibold text-white">
                 Tests &amp; Commands
               </h3>
-              <div className="text-xs text-slate-400 space-y-2">
+              <div className="text-xs text-zinc-400 space-y-2">
                 <div>
                   Frameworks:{' '}
-                  <span className="text-slate-200">
+                  <span className="text-zinc-200">
                     {report.tests.test_frameworks.join(', ') || 'None detected'}
                   </span>
                 </div>
@@ -281,7 +281,7 @@ export function RepositoryAnalysisPage({
                     {report.tests.test_commands.map((cmd) => (
                       <code
                         key={cmd}
-                        className="rounded bg-slate-950 px-2 py-1 text-emerald-300 border border-slate-800"
+                        className="rounded bg-zinc-950 px-2 py-1 text-emerald-300 border border-zinc-800"
                       >
                         {cmd}
                       </code>
@@ -290,7 +290,7 @@ export function RepositoryAnalysisPage({
                 )}
                 <div>
                   Test files ({report.tests.test_files.length}):{' '}
-                  <span className="font-mono text-slate-300">
+                  <span className="font-mono text-zinc-300">
                     {report.tests.test_files.slice(0, 6).join(', ') || 'None'}
                   </span>
                 </div>
@@ -299,26 +299,26 @@ export function RepositoryAnalysisPage({
           </section>
 
           {/* API Endpoints */}
-          <section className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-3">
+          <section className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-3">
             <h3 className="text-sm font-semibold text-white">
               API Endpoints ({report.api_endpoints.length})
             </h3>
             {report.api_endpoints.length === 0 ? (
-              <p className="text-xs text-slate-400">No API endpoints detected.</p>
+              <p className="text-xs text-zinc-400">No API endpoints detected.</p>
             ) : (
               <div className="max-h-64 overflow-y-auto space-y-2 text-xs">
                 {report.api_endpoints.map((ep, idx) => (
                   <div
                     key={`${ep.method}-${ep.path}-${ep.file}-${idx}`}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-zinc-800 bg-zinc-950/70 px-3 py-2"
                   >
                     <div className="flex items-center gap-2">
                       <span className="rounded bg-indigo-500/20 px-2 py-0.5 font-mono font-semibold text-indigo-300">
                         {ep.method}
                       </span>
-                      <span className="font-mono text-slate-100">{ep.path}</span>
+                      <span className="font-mono text-zinc-100">{ep.path}</span>
                     </div>
-                    <span className="font-mono text-slate-400">
+                    <span className="font-mono text-zinc-400">
                       {ep.file}:{ep.line}
                     </span>
                   </div>
@@ -329,21 +329,21 @@ export function RepositoryAnalysisPage({
 
           {/* Database Models & Symbols */}
           <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-3">
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-3">
               <h3 className="text-sm font-semibold text-white">
                 Database Models &amp; Schemas ({report.database_models.length})
               </h3>
               {report.database_models.length === 0 ? (
-                <p className="text-xs text-slate-400">No models detected.</p>
+                <p className="text-xs text-zinc-400">No models detected.</p>
               ) : (
                 <ul className="max-h-56 overflow-y-auto space-y-2 text-xs">
                   {report.database_models.map((m, idx) => (
                     <li
                       key={`${m.name}-${m.file}-${idx}`}
-                      className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2"
+                      className="flex items-center justify-between rounded-lg border border-zinc-800 bg-zinc-950/70 px-3 py-2"
                     >
-                      <span className="font-mono text-slate-100">{m.name}</span>
-                      <span className="text-slate-400">
+                      <span className="font-mono text-zinc-100">{m.name}</span>
+                      <span className="text-zinc-400">
                         {m.kind} ({m.file}:{m.line})
                       </span>
                     </li>
@@ -352,33 +352,33 @@ export function RepositoryAnalysisPage({
               )}
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-3">
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-3">
               <h3 className="text-sm font-semibold text-white">
                 Extracted Symbols
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-zinc-400">
                 Classes:{' '}
-                <strong className="text-slate-200">
+                <strong className="text-zinc-200">
                   {report.symbols.classes.length}
                 </strong>{' '}
                 &middot; Functions:{' '}
-                <strong className="text-slate-200">
+                <strong className="text-zinc-200">
                   {report.symbols.functions.length}
                 </strong>{' '}
                 &middot; Files with imports:{' '}
-                <strong className="text-slate-200">{report.imports.length}</strong>
+                <strong className="text-zinc-200">{report.imports.length}</strong>
               </p>
-              <div className="max-h-48 overflow-y-auto space-y-1.5 text-xs font-mono text-slate-300">
+              <div className="max-h-48 overflow-y-auto space-y-1.5 text-xs font-mono text-zinc-300">
                 {report.symbols.functions.slice(0, 25).map((fn, idx) => (
                   <div
                     key={`${fn.name}-${fn.file}-${idx}`}
-                    className="flex justify-between border-b border-slate-800/60 pb-1"
+                    className="flex justify-between border-b border-zinc-800/60 pb-1"
                   >
                     <span>
                       {fn.is_async ? 'async ' : ''}
                       {fn.name}()
                     </span>
-                    <span className="text-slate-500">
+                    <span className="text-zinc-500">
                       {fn.file}:{fn.line}
                     </span>
                   </div>
