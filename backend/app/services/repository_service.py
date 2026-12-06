@@ -10,6 +10,7 @@ from app.services.git_service import (
     RepositoryCloneError,
     build_repo_destination,
     clone_repository,
+    force_rmtree,
     get_controlled_workspace_root,
     parse_and_validate_github_url,
     verify_public_github_repo,
@@ -116,4 +117,4 @@ def delete_repository(db: Session, repo: Repository) -> None:
         workspace_root = get_controlled_workspace_root()
         target = Path(local_path).resolve()
         if target.exists() and target.is_relative_to(workspace_root) and target != workspace_root:
-            shutil.rmtree(target, ignore_errors=True)
+            force_rmtree(target)

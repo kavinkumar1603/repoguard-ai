@@ -1,6 +1,7 @@
 import os
 import re
 import shutil
+import stat
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
@@ -85,9 +86,21 @@ def parse_and_validate_github_url(raw_url: str) -> ParsedGitHubRepo:
     return ParsedGitHubRepo(owner=owner, name=repo, canonical_url=canonical_url)
 
 
+def _handle_remove_readonly(func, path, _exc_info) -> None:
+    """Clear read-only bit on Windows .git pack files before unlinking."""
+    os.chmod(path, stat.S_IWRITE)
+    func(path)
+
+
+def force_rmtree(path: Path) -> None:
+    """Safely remove a directory tree on Windows, including read-only .git files."""
+    if path.exists():
+        shutil.rmtree(path, onexc=_handle_remove_readonly)
+
+
 def get_controlled_workspace_root() -> Path:
     """Return the resolved root directory where cloned repositories are stored."""
-    configured = os.getenv("REPOS_WORKSPACE_DIR", "./workspace/repos")
+    configured = os.getenv("REPOS_WORKSPACE_DIR", "../workspace/repos")
     root = Path(configured).expanduser()
     if not root.is_absolute():
         backend_dir = Path(__file__).resolve().parents[2]
@@ -169,7 +182,7 @@ def clone_repository(
         raise RepositoryCloneError("Refusing to clone outside the controlled workspace.")
 
     if resolved_dest.exists():
-        shutil.rmtree(resolved_dest, ignore_errors=False)
+        force_rmtree(resolved_dest)
 
     try:
         clone_res = _run_git(
@@ -177,15 +190,13 @@ def clone_repository(
             timeout=timeout,
         )
     except subprocess.TimeoutExpired as exc:
-        if resolved_dest.exists():
-            shutil.rmtree(resolved_dest, ignore_errors=True)
+        force_rmtree(resolved_dest)
         raise RepositoryCloneError("Timed out while cloning the repository.") from exc
     except OSError as exc:
         raise RepositoryCloneError(f"Failed to execute Git clone: {exc}") from exc
 
     if clone_res.returncode != 0:
-        if resolved_dest.exists():
-            shutil.rmtree(resolved_dest, ignore_errors=True)
+        force_rmtree(resolved_dest)
         stderr = (clone_res.stderr or "").strip()
         raise RepositoryCloneError(
             f"Git clone failed: {stderr or 'unknown error'}"
@@ -206,7 +217,10 @@ def clone_repository(
         ) from exc
 
     if branch_res.returncode != 0 or commit_res.returncode != 0:
-        raise RepositoryCloneError("Cloned repository has no valid HEAD commit or branch.")
+        err_detail = (branch_res.stderr or commit_res.stderr or "").strip()
+        raise RepositoryCloneError(
+            f"Cloned repository has no valid HEAD commit or branch. {err_detail}".strip()
+        )
 
     branch = branch_res.stdout.strip()
     commit_hash = commit_res.stdout.strip()

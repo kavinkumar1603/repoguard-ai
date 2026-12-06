@@ -5,6 +5,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from app.services.git_service import force_rmtree
+
 _COMMIT_SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 _DIFF_FILE_RE = re.compile(r"^(?:---|\+\+\+)\s+(?:a/|b/)?(.+?)(?:\t.*)?$", re.MULTILINE)
 
@@ -19,7 +21,7 @@ class InvalidPatchError(ValueError):
 
 def get_worktree_root() -> Path:
     """Return the controlled root directory for isolated reference worktrees."""
-    configured = os.getenv("REPOS_WORKTREE_DIR", "./workspace/worktrees")
+    configured = os.getenv("REPOS_WORKTREE_DIR", "../workspace/worktrees")
     root = Path(configured).expanduser()
     if not root.is_absolute():
         backend_dir = Path(__file__).resolve().parents[2]
@@ -78,7 +80,7 @@ def create_isolated_worktree(
         _run_git(
             ["-C", str(resolved_repo), "worktree", "remove", "--force", str(worktree_path)]
         )
-        shutil.rmtree(worktree_path, ignore_errors=True)
+        force_rmtree(worktree_path)
 
     res = _run_git(
         [
@@ -111,7 +113,7 @@ def cleanup_worktree(repo_path: Path, worktree_path: Path) -> None:
             ["-C", str(repo_path.resolve()), "worktree", "remove", "--force", str(resolved)]
         )
     if resolved.exists():
-        shutil.rmtree(resolved, ignore_errors=True)
+        force_rmtree(resolved)
 
 
 def validate_patch_safety(patch_text: str) -> list[str]:
