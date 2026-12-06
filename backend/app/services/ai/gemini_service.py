@@ -36,7 +36,7 @@ class GeminiService:
             )
 
         self.model_name = (
-            model_name or os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+            model_name or os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
         ).strip()
         self.max_retries = max_retries
         self._client = genai.Client(api_key=resolved_key)

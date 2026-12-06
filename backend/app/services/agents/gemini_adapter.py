@@ -55,7 +55,7 @@ class GeminiCodingAgentAdapter(BaseCodingAgentAdapter):
 
     provider_name = "gemini"
     display_name = "Google Gemini"
-    default_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    default_model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
     def generate_patch(self, context: CodingAgentContext) -> AgentPatchResult:
         prompt = _build_agent_prompt(context)

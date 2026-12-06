@@ -158,7 +158,7 @@ export function AgentBenchmarkPage({ task, onBack }: AgentBenchmarkPageProps) {
               value={modelName}
               onChange={(e) => setModelName(e.target.value)}
               disabled={isRunning}
-              placeholder="gemini-2.5-flash"
+              placeholder="gemini-3.5-flash-lite"
               className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100"
             />
           </div>
